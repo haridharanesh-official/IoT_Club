@@ -106,12 +106,6 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/#roadmap" className="hover:text-emerald-700 transition">Learning Journey</Link>
               </li>
-              <li>
-                <Link href="/projects" className="hover:text-emerald-700 transition">Projects</Link>
-              </li>
-              <li>
-                <Link href="/achievements" className="hover:text-emerald-700 transition">Achievements</Link>
-              </li>
             </ul>
           </div>
 
@@ -127,12 +121,6 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/#certifications" className="hover:text-emerald-700 transition">Certifications</Link>
               </li>
-              <li>
-                <Link href="/challenges" className="hover:text-emerald-700 transition">Challenges</Link>
-              </li>
-              <li>
-                <Link href="/learn" className="hover:text-emerald-700 transition">Resources</Link>
-              </li>
             </ul>
           </div>
 
@@ -144,9 +132,6 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/register" className="hover:text-emerald-700 transition font-semibold text-emerald-600">Join Club</Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-emerald-700 transition">Projects</Link>
               </li>
               <li>
                 <Link href="/events" className="hover:text-emerald-700 transition">Events</Link>
@@ -162,12 +147,6 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/dashboard" className="hover:text-emerald-700 transition">Members</Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-emerald-700 transition">Core Team</Link>
-              </li>
-              <li>
-                <Link href="/#ambassadors" className="hover:text-emerald-700 transition">Student Ambassadors</Link>
               </li>
             </ul>
           </div>
