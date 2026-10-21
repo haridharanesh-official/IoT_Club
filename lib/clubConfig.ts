@@ -16,7 +16,7 @@ export const defaultClubConfig: ClubConfig = {
   footerDescription:
     "The Internet of Things Club at Sri Shakthi Institute of Engineering and Technology provides students with structured, hands-on learning in IoT, Embedded Systems, Robotics, Automation, Wireless Communication, Cloud and Edge Computing through training, projects, certifications, hackathons and real-world innovation.",
   primaryContact: "Faculty Mentor / IoT Club Coordinator",
-  email: "iotclub@srishakthi.ac.in",
+  email: "iotclub.siet@gmail.com",
   address: "IoT & Embedded Systems Laboratory, Sri Shakthi Institute of Engineering and Technology, Coimbatore, Tamil Nadu",
   githubOrg: "iot-club-siet",
   socialLinks: {
