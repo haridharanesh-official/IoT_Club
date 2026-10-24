@@ -317,7 +317,7 @@ export const RegistrationPortal: React.FC = () => {
                     type="text"
                     value={rollNumber}
                     onChange={(e) => setRollNumber(e.target.value)}
-                    placeholder="e.g. 714023106001 (Optional for 1st Year)"
+                    placeholder="Roll No / Register No"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white transition"
                   />
                 </div>

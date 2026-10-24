@@ -254,7 +254,6 @@ export default function RegistrationForm({
     }
 
     if (s === 2) {
-      if (!form.register_number.trim()) return 'Please enter your college register number.'
       if (form.register_number.trim().length > 40) return 'Register number must not exceed 40 characters.'
       if (!form.department.trim()) return 'Please enter your department.'
       if (!form.degree_programme.trim()) return 'Please enter your degree / programme.'
@@ -487,7 +486,7 @@ export default function RegistrationForm({
         gender: form.gender.trim() || null,
         date_of_birth: form.date_of_birth,
         mobile_number: form.mobile_number.trim(),
-        register_number: form.register_number.trim(),
+        register_number: form.register_number.trim() || null,
         department: form.department.trim(),
         degree_programme: form.degree_programme.trim(),
         year_of_study: Number(form.year_of_study),
@@ -711,15 +710,14 @@ export default function RegistrationForm({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="field-register-number" className="block text-xs font-semibold text-slate-700 mb-1">
-                    Register Number *
+                    Roll No / Register No
                   </label>
                   <input
                     id="field-register-number"
                     type="text"
-                    required
                     value={form.register_number}
                     onChange={(e) => update('register_number', e.target.value)}
-                    placeholder="e.g. 714022104001 or TEST-001"
+                    placeholder="Roll No / Register No"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium"
                   />
                 </div>
@@ -1291,7 +1289,7 @@ export default function RegistrationForm({
                 <div className="border-t border-slate-200/70 pt-3">
                   <h3 className="font-bold text-slate-900 mb-1.5">Academic Details</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-slate-600">
-                    <p><strong className="text-slate-800">Register Number:</strong> {form.register_number || '—'}</p>
+                    <p><strong className="text-slate-800">Roll No / Register No:</strong> {form.register_number || '—'}</p>
                     <p><strong className="text-slate-800">Department:</strong> {form.department || '—'}</p>
                     <p><strong className="text-slate-800">Programme:</strong> {form.degree_programme || '—'}</p>
                     <p><strong className="text-slate-800">Year / Semester:</strong> Year {form.year_of_study}, Sem {form.semester}</p>
