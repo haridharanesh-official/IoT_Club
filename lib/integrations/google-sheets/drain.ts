@@ -187,24 +187,56 @@ export async function syncSelfApplication(userId: string): Promise<{
     if (!claimedRows || claimedRows.length === 0) {
       const { data: existing } = await supabase
         .from('sheet_sync_logs')
-        .select('sync_status, error_message')
+        .select('sync_status, error_message, last_attempt_at')
         .eq('entity_type', 'MEMBERSHIP_APPLICATION')
         .eq('entity_id', application.id)
         .maybeSingle()
 
-      if (existing?.sync_status === 'SYNCED') {
+      if (!existing) {
+        // Create the missing sync log and proceed
+        await supabase.from('sheet_sync_logs').insert({
+          entity_type: 'MEMBERSHIP_APPLICATION',
+          entity_id: application.id,
+          operation: 'UPSERT',
+          sync_status: 'SYNCING',
+          last_attempt_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        })
+      } else if (existing.sync_status === 'SYNCED') {
         return {
           success: true,
           registrationId: application.registration_id,
         }
-      }
-
-      return {
-        success: false,
-        registrationId: application.registration_id,
-        error:
-          existing?.error_message ||
-          'Google Sheets sync job could not be claimed. Retry shortly.',
+      } else if (existing.sync_status === 'SYNCING') {
+        const lastAttempt = existing.last_attempt_at
+          ? new Date(existing.last_attempt_at).getTime()
+          : 0
+        const isStale = Date.now() - lastAttempt > 2 * 60 * 1000
+        if (isStale) {
+          await supabase
+            .from('sheet_sync_logs')
+            .update({
+              sync_status: 'SYNCING',
+              last_attempt_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            })
+            .eq('entity_type', 'MEMBERSHIP_APPLICATION')
+            .eq('entity_id', application.id)
+        } else {
+          return {
+            success: false,
+            registrationId: application.registration_id,
+            error: 'Google Sheets sync is in progress. Please refresh in a moment.',
+          }
+        }
+      } else {
+        return {
+          success: false,
+          registrationId: application.registration_id,
+          error:
+            existing.error_message ||
+            'Google Sheets sync job could not be claimed. Retry shortly.',
+        }
       }
     }
 

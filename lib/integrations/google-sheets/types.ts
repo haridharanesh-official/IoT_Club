@@ -72,7 +72,7 @@ export interface FullApplicationData {
   }
   studentProfile: {
     registration_id: string
-    register_number: string
+    register_number: string | null
     department: string
     degree_programme: string
     year_of_study: number

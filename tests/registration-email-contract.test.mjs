@@ -36,3 +36,15 @@ test('legacy missing personal email uses the authenticated profile email', () =>
   data.studentProfile.personal_email = ''
   assert.equal(mapApplicationToSheetRow(data)[11], 'student@gmail.com')
 })
+
+test('null register number maps to empty string and preserves 28 string columns', () => {
+  const data = applicationFor('student@gmail.com')
+  data.studentProfile.register_number = null
+  const row = mapApplicationToSheetRow(data)
+  assert.equal(row.length, 28)
+  assert.equal(row[1], '')
+  for (let i = 0; i < row.length; i++) {
+    assert.equal(typeof row[i], 'string', `Column index ${i} must be a string`)
+  }
+})
+

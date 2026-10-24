@@ -49,10 +49,30 @@ export function validateSheetHeaders(actualHeaders: string[]): { valid: boolean;
   // Verify key columns
   const normalize = (h: string) => h.trim().toLowerCase().replace(/\s+url$/, '').replace(/\s+/g, ' ')
 
+  const isMatchingHeader = (expected: string, actual: string, index: number) => {
+    if (expected === actual) return true
+    if (index === 1) {
+      // Register Number column (supports Roll / Register No aliases)
+      const validRollHeaders = [
+        'register number',
+        'register no',
+        'roll / register number',
+        'roll no / register no',
+        'roll no / register number',
+        'roll / register no',
+        'roll no/register no',
+        'roll no',
+        'roll number',
+      ]
+      return validRollHeaders.includes(actual)
+    }
+    return false
+  }
+
   for (let i = 0; i < REGISTRATIONS_SHEET_HEADERS.length; i++) {
     const expected = normalize(REGISTRATIONS_SHEET_HEADERS[i])
     const actual = normalize(actualHeaders[i] || '')
-    if (expected !== actual) {
+    if (!isMatchingHeader(expected, actual, i)) {
       return {
         valid: false,
         error: `Incompatible header at column ${String.fromCharCode(65 + i)} (index ${i}). Expected "${REGISTRATIONS_SHEET_HEADERS[i]}", found "${actualHeaders[i]}".`,
@@ -103,21 +123,21 @@ export function mapApplicationToSheetRow(
   const lastSyncedAt = syncTimestamp || new Date().toISOString()
 
   return [
-    studentProfile.registration_id || application.registration_id,
-    studentProfile.register_number,
+    studentProfile.registration_id || application.registration_id || '',
+    studentProfile.register_number || '',
     profile.full_name || '',
-    studentProfile.department,
-    studentProfile.degree_programme,
-    String(studentProfile.year_of_study),
-    String(studentProfile.semester),
+    studentProfile.department || '',
+    studentProfile.degree_programme || '',
+    studentProfile.year_of_study != null ? String(studentProfile.year_of_study) : '',
+    studentProfile.semester != null ? String(studentProfile.semester) : '',
     studentProfile.section || '',
-    studentProfile.batch,
-    studentProfile.mobile_number,
-    studentProfile.college_email || profile.email,
-    studentProfile.personal_email || profile.email,
+    studentProfile.batch || '',
+    studentProfile.mobile_number || '',
+    studentProfile.college_email || profile.email || '',
+    studentProfile.personal_email || profile.email || '',
     studentProfile.gender || '',
     sortedInterests,
-    application.skill_level,
+    application.skill_level || '',
     application.previous_iot_experience ? 'Yes' : 'No',
     sortedProgramming,
     sortedHardware,
@@ -125,7 +145,7 @@ export function mapApplicationToSheetRow(
     studentProfile.github_url || '',
     studentProfile.linkedin_url || '',
     studentProfile.portfolio_url || '',
-    application.status,
+    application.status || '',
     submittedAt,
     reviewedAt,
     reviewedBy,
