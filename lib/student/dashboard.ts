@@ -412,7 +412,7 @@ export async function getStudentDashboardData(
 
 /**
  * Fetch sanitized public member profile for /member/[username].
- * Looks up by username (exact/lowercase), register_number, or registration_id.
+ * Resolves the member's published username only.
  */
 export async function getPublicMemberProfile(
   identifier: string,
@@ -429,7 +429,7 @@ export async function getPublicMemberProfile(
   // deliberately not searchable or returned by the public projection.
   const { data: member, error } = await supabase
     .from('public_member_profiles')
-    .select('*')
+    .select('full_name, username, department, degree_programme, year_of_study, section, batch, headline, bio, github_url, linkedin_url, portfolio_url, created_at')
     .eq('username', cleanId.toLowerCase())
     .maybeSingle()
 
@@ -469,17 +469,11 @@ export async function getPublicMemberProfile(
 
   const interests = (interestsData || []).map((i) => i.interest)
 
-  // Fetch public projects
-  const { data: ownedProjects } = await supabase
-    .from('projects')
-    .select('id, title, description, status')
-    .eq('owner_id', memberUserId)
-
   return {
     fullName: member.full_name || 'Club Member',
     username: member.username,
-    registrationId: member.registration_id,
-    registerNumber: member.register_number,
+    registrationId: null,
+    registerNumber: null,
     department: member.department,
     degreeProgramme: member.degree_programme,
     yearOfStudy: member.year_of_study,
@@ -493,6 +487,6 @@ export async function getPublicMemberProfile(
     createdAt: member.created_at,
     skills,
     interests,
-    projects: ownedProjects || [],
+    projects: [],
   }
 }
