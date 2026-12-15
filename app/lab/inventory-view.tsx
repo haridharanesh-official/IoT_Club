@@ -26,7 +26,10 @@ export default async function EquipmentInventory({ assetCode }: { assetCode?: st
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h1 className="text-3xl font-bold">Lab equipment</h1>
       {assetCode ? <Link href="/lab/inventory" className="text-emerald-800 underline">All equipment</Link>
-        : <Link href="/lab/live" className="text-emerald-800 underline">Telemetry Simulator</Link>}
+        : <div className="flex flex-wrap gap-4">
+          <Link href="/lab/access" className="text-emerald-800 underline">Lab visits</Link>
+          <Link href="/lab/live" className="text-emerald-800 underline">Telemetry Simulator</Link>
+        </div>}
     </div>
     {assets.error ? <p role="alert">Equipment inventory could not be loaded.</p>
       : assets.data.length ? <ul className="grid gap-4 sm:grid-cols-2">

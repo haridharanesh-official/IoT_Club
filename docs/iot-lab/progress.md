@@ -34,12 +34,14 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Replaced demo events and registrations with published event records, administrator publishing, and capacity-safe member registration.
 - Replaced fabricated public certificate results with lookups of completed, verified issuance records. Public results omit contact information and student profile data.
 - Replaced sample challenge, opportunity, and achievement cards with administrator-published listings and empty states. Removed unverified inventory and project counts from the public homepage.
+- Added persistent lab visit requests, faculty approval, and student and staff cancellation. These records support supervised access coordination.
 
 ## Pending tasks
 
 - Validate Google sign-in, ownership-based account linking, and profile persistence in the browser.
 - Verify live registration and profile writes to Sheets, and verify production releases.
-- Add physical lab-access scheduling if the institution approves an access policy.
+- Confirm the supervised lab access policy and assigned staff before relying on visit approvals for physical access.
+- An administrator must add the institution's verified inventory and publish approved learning materials. The production tables currently have no registered equipment or published courses.
 
 - Validate the current club baseline and institutional approval route with club and faculty leads.
 - Compare pilot candidates and agree the recommended scope, resource needs, and success criteria.

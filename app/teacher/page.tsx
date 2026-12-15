@@ -39,6 +39,7 @@ export default async function TeacherPage() {
       <h1 className="text-3xl font-bold">Faculty dashboard</h1>
       <nav aria-label="Faculty tools" className="flex flex-wrap gap-4">
         <Link href="/teacher/hardware" className="font-semibold text-emerald-800 underline">Equipment requests</Link>
+        <Link href="/lab/access" className="font-semibold text-emerald-800 underline">Lab visits</Link>
         <Link href="/teacher/analytics" className="font-semibold text-emerald-800 underline">Assessment analytics</Link>
         <Link href="/projects" className="font-semibold text-emerald-800 underline">Mentored projects</Link>
         <Link href="/announcements" className="font-semibold text-emerald-800 underline">Announcements</Link>

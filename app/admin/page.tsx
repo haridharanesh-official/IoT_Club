@@ -8,6 +8,7 @@ const sections = [
   ['Membership review', '/admin/membership'],
   ['Audit trail', '/admin/audit'],
   ['Equipment inventory', '/lab/inventory'],
+  ['Lab visits', '/lab/access'],
   ['Lab projects', '/projects'],
   ['Announcements', '/announcements'],
   ['Events', '/events'],
