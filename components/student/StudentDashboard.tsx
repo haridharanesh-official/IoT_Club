@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useIoTApp } from "@/lib/store";
-import { AIMentorModal } from "@/components/ai/AIMentorModal";
 import type { StudentDashboardData, StudentProfile } from "@/lib/student/dashboard";
 import {
   GraduationCap,
@@ -37,40 +35,11 @@ import {
 import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons";
 
 interface StudentDashboardProps {
-  initialData?: StudentDashboardData;
+  initialData: StudentDashboardData;
 }
 
 export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData }) => {
-  const store = useIoTApp();
-
-  // If initialData provided, use real server data; otherwise fallback to store
-  const [profile, setProfile] = useState<StudentProfile>(() => {
-    if (initialData?.profile) return initialData.profile;
-    return {
-      userId: store.student.id,
-      fullName: store.student.name,
-      email: store.student.collegeEmail,
-      role: "STUDENT",
-      membershipStatus: "APPROVED",
-      registrationId: "IOT-2026-00008",
-      registerNumber: store.student.rollNumber,
-      department: store.student.department,
-      degreeProgramme: "B.Tech",
-      yearOfStudy: 3,
-      semester: 5,
-      section: store.student.section,
-      batch: "2024-2028",
-      username: store.student.username || null,
-      headline: store.student.headline || null,
-      bio: store.student.bio || null,
-      githubUrl: store.student.githubUrl || null,
-      linkedinUrl: store.student.linkedinUrl || null,
-      portfolioUrl: store.student.portfolioUrl || null,
-      createdAt: new Date().toISOString(),
-    };
-  });
-
-  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const [profile, setProfile] = useState<StudentProfile>(initialData.profile);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
@@ -198,7 +167,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
                 {profile.yearOfStudy && (
                   <>
                     <span>•</span>
-                    <span>Year {profile.yearOfStudy} (Sem {profile.semester || 1})</span>
+                    <span>Year {profile.yearOfStudy} {profile.semester ? `(Sem ${profile.semester})` : ""}</span>
                   </>
                 )}
               </div>
@@ -230,14 +199,6 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
               <User className="w-3.5 h-3.5 text-slate-500" />
               <span>Public Portfolio</span>
             </Link>
-
-            <button
-              onClick={() => setIsAiModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-xs transition cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Lab Mentor</span>
-            </button>
           </div>
         </div>
 
@@ -736,8 +697,6 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
         </div>
       )}
 
-      {/* AI Mentor Modal */}
-      <AIMentorModal isOpen={isAiModalOpen} onClose={() => setIsAiModalOpen(false)} />
     </div>
   );
 };
