@@ -32,12 +32,13 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Fixed a production hydration error caused by the simulated telemetry timestamp being generated separately by the browser and server.
 - Added each student's own attendance history and open project tasks to the student dashboard.
 - Replaced demo events and registrations with published event records, administrator publishing, and capacity-safe member registration.
+- Replaced fabricated public certificate results with lookups of completed, verified issuance records. Public results omit contact information and student profile data.
 
 ## Pending tasks
 
 - Validate Google sign-in, ownership-based account linking, and profile persistence in the browser.
 - Verify live registration and profile writes to Sheets, and verify production releases.
-- Replace the remaining public challenge, opportunity, and certificate demos where authoritative data is available. Add physical lab-access scheduling if the institution approves an access policy.
+- Replace the remaining public challenge and opportunity demos where authoritative data is available. Add physical lab-access scheduling if the institution approves an access policy.
 
 - Validate the current club baseline and institutional approval route with club and faculty leads.
 - Compare pilot candidates and agree the recommended scope, resource needs, and success criteria.
