@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { createClient } from '@/utils/supabase/server'
+import StaffOperationForm from '@/app/teacher/operations-form'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,6 +13,7 @@ const sections = [
 
 export default async function AdminPage() {
   const supabase = await createClient()
+  const teachers = await supabase.from('profiles').select('id,full_name').eq('role','TEACHER').order('full_name')
   const metrics = await Promise.all([
     supabase.from('membership_applications').select('id', { count: 'exact', head: true }).eq('status', 'PENDING'),
     supabase.from('membership_applications').select('id', { count: 'exact', head: true }).eq('status', 'APPROVED'),
@@ -32,5 +34,17 @@ export default async function AdminPage() {
       {sections.map(([label, href]) => <Link key={href} href={href}
         className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-semibold text-emerald-800">{label}</Link>)}
     </nav>
+    <h2 className="text-xl font-bold">Mentor assignments</h2>
+    {teachers.error ? <p role="alert">Faculty accounts could not be loaded.</p>
+      : teachers.data.length ? <StaffOperationForm operation="assign" label="Assign mentor">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label>Faculty mentor
+            <select required name="teacher" className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3">
+              {teachers.data.map((teacher) => <option key={teacher.id} value={teacher.id}>{teacher.full_name ?? 'Faculty member'}</option>)}
+            </select>
+          </label>
+          <label>Student registration ID<input required name="registration" maxLength={80} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+        </div>
+      </StaffOperationForm> : <p>No faculty accounts are available.</p>}
   </section>
 }

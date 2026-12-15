@@ -1,0 +1,32 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { createClient } from '@/utils/supabase/server'
+
+export async function staffOperation(_previous: string, form: FormData) {
+  const get = (key: string) => String(form.get(key) ?? '').trim()
+  const supabase = await createClient()
+  let result
+  switch (get('operation')) {
+    case 'assign':
+      result = await supabase.rpc('assign_lab_mentor', { p_teacher: get('teacher'), p_registration_id: get('registration') })
+      break
+    case 'session': {
+      const local = get('start')
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) return 'Enter a valid session start time.'
+      result = await supabase.rpc('create_lab_attendance_session', { p_title: get('title'), p_start: `${local}+05:30` })
+      break
+    }
+    case 'attend':
+      result = await supabase.rpc('record_lab_attendance', {
+        p_session: get('session'), p_student: get('student'), p_status: get('status'),
+      })
+      break
+    default:
+      return 'Unknown operation.'
+  }
+  if (result.error) return 'The change could not be saved. Check the details and your permissions.'
+  revalidatePath('/teacher')
+  revalidatePath('/admin')
+  return 'Record saved.'
+}

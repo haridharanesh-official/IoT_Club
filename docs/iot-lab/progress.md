@@ -25,6 +25,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Replaced prototype inventory and hardware routes with real equipment records, booking requests, staff checkout, and returns. Verified conflict detection, idempotent requests, and permission checks, and applied the production migration. Real assets are added by an administrator.
 - Replaced the primary admin and faculty demo dashboards with live membership metrics, audit activity, mentoring assignments, attendance session summaries, and assessment counts.
 - Replaced demo learning routes with published courses, modules, and stored student progress and skills. Removed the fabricated student profile fallback and scripted mentor from the student dashboard.
+- Enabled administrator mentor assignments and faculty attendance recording for their own sessions and assigned students.
 
 ## Pending tasks
 
