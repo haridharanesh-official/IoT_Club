@@ -1061,7 +1061,7 @@ export const initialTelemetry: TelemetryData = {
   nodesTotal: 12,
   benchesActive: 4,
   benchesTotal: 6,
-  lastUpdated: new Date().toISOString(),
+  lastUpdated: "",
   deviceHistory: [
     { time: "14:00", temp: 27.8, power: 1.45 },
     { time: "14:15", temp: 28.0, power: 1.62 },

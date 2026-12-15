@@ -28,12 +28,14 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Enabled administrator mentor assignments and faculty attendance recording for their own sessions and assigned students.
 - Added persistent project task assignments and status updates. Assigning a task creates a notification for the approved project member.
 - Added administrator publishing and an audience-filtered announcement feed for members.
+- Updated the browser smoke-test entry point for the Google-only login, mobile/tablet/desktop viewport checks, signed-out route protections, and public simulation labeling.
+- Fixed a production hydration error caused by the simulated telemetry timestamp being generated separately by the browser and server.
 
 ## Pending tasks
 
 - Validate Google sign-in, ownership-based account linking, and profile persistence in the browser.
 - Verify live registration and profile writes to Sheets, and verify production releases.
-- Replace prototype portal workflows where production operation requires persistent records.
+- Replace the remaining public event, challenge, opportunity, and certificate demos where authoritative data is available. Add physical lab-access scheduling if the institution approves an access policy.
 
 - Validate the current club baseline and institutional approval route with club and faculty leads.
 - Compare pilot candidates and agree the recommended scope, resource needs, and success criteria.

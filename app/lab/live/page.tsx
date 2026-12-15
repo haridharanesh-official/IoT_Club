@@ -53,7 +53,7 @@ export default function LiveLabPage() {
         </div>
 
         <div className="text-right font-mono text-xs text-slate-500">
-          <div>Last simulated update <span className="text-slate-900 font-bold" suppressHydrationWarning>{new Date(telemetry.lastUpdated).toLocaleTimeString()}</span></div>
+          <div>Last simulated update <span className="text-slate-900 font-bold">{telemetry.lastUpdated ? `${telemetry.lastUpdated.slice(11, 19)} UTC` : "Waiting for simulator"}</span></div>
           <div className="text-emerald-700 text-[10px] font-semibold">Simulated MQTT Telemetry</div>
         </div>
       </div>
@@ -216,7 +216,7 @@ export default function LiveLabPage() {
                 broker: "rpi5-gateway.local:1883",
                 qos: 1,
                 retain: true,
-                timestamp: telemetry.lastUpdated,
+                timestamp: telemetry.lastUpdated || null,
                 metrics: {
                   temperature_c: telemetry.temperatureC,
                   humidity_rh: telemetry.humidityPercent,
