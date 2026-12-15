@@ -30,6 +30,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Added administrator publishing and an audience-filtered announcement feed for members.
 - Updated the browser smoke-test entry point for the Google-only login, mobile/tablet/desktop viewport checks, signed-out route protections, and public simulation labeling.
 - Fixed a production hydration error caused by the simulated telemetry timestamp being generated separately by the browser and server.
+- Added each student's own attendance history and open project tasks to the student dashboard.
 
 ## Pending tasks
 
