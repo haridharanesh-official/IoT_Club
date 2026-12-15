@@ -20,6 +20,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Verified that the health workflow is active and both required GitHub secrets are configured. The [first manual run on main](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49486193717) completed in 23 seconds. Its job log shows HTTP 200 on the first attempt and a successful probe step.
 - Added persistent personal and academic settings, a profile picture link, and dashboard notification preferences. Verified the approved-student write, protected fields, and Sheets outbox enqueue in a rolled-back database test. Applied the migration to production.
 - Added existing-account recovery by email without user creation. The Google linking callback checks that the linked identity belongs to the recovered account.
+- Replaced the project and team demonstration routes with persisted project proposals and team rosters. Verified duplicate prevention and denied non-member actions in a rolled-back database test.
 
 ## Pending tasks
 
