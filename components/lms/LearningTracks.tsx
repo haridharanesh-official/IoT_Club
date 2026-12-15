@@ -288,7 +288,7 @@ void loop() {
                         {existingSubmission.evaluation && (
                           <div className="mt-3 p-3 rounded-xl bg-white border border-emerald-200 text-slate-800">
                             <div className="font-bold text-emerald-700">Score: {existingSubmission.evaluation.totalScore}/100</div>
-                            <p className="text-slate-600 mt-1 italic">"{existingSubmission.evaluation.feedback}"</p>
+                            <p className="text-slate-600 mt-1 italic">&ldquo;{existingSubmission.evaluation.feedback}&rdquo;</p>
                           </div>
                         )}
                       </div>

@@ -180,7 +180,7 @@ export const TeacherPortal: React.FC = () => {
                   </div>
                 )}
                 <div className="pt-2 border-t border-slate-200 text-slate-600 italic">
-                  "{activeSub.documentationText}"
+                  &ldquo;{activeSub.documentationText}&rdquo;
                 </div>
               </div>
 
@@ -387,7 +387,7 @@ export const TeacherPortal: React.FC = () => {
                     <div className="text-[11px] text-slate-500">
                       Project: <span className="text-slate-800 font-medium">{req.project}</span>
                     </div>
-                    <div className="text-[11px] text-slate-500 italic">"{req.purpose}"</div>
+                    <div className="text-[11px] text-slate-500 italic">&ldquo;{req.purpose}&rdquo;</div>
 
                     <div className="pt-2 border-t border-slate-200 flex items-center gap-2">
                       <button

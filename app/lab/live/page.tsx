@@ -211,7 +211,7 @@ export default function LiveLabPage() {
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 font-mono text-xs text-slate-300 space-y-1.5 overflow-x-auto shadow-inner">
-          <div className="text-slate-400 text-[11px]">// Live deserialized payload from Mosquitto edge broker:</div>
+          <div className="text-slate-400 text-[11px]">Simulated sensor payload</div>
           <div className="text-emerald-300">
             {JSON.stringify(
               {

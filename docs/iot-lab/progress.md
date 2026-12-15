@@ -10,6 +10,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - 15 December 2026 · Established this tracker for task status, decisions, and dependencies.
 - Updated IoT Lab branding across the website, dashboards, authentication and registration screens, and tracked email templates.
 - Added the read-only database health RPC, probe script, and scheduled/manual GitHub Actions workflow. [Configuration and recovery](database-health.md)
+- Resolved JSX lint warnings in lab telemetry, learning, and faculty screens.
 
 ## Pending tasks
 

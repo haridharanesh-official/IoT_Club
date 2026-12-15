@@ -53,7 +53,7 @@ export default function TeacherAnalyticsPage() {
             <span className="text-amber-700 font-bold">Linux Shell (44%)</span> represent significant cohort skill gaps.
           </p>
           <div className="pt-2 text-emerald-800 font-mono text-[11px] font-bold">
-            Action: Schedule an "Embedded Cryptography & Flash Security Bootcamp" prior to national hackathons.
+            Action: Schedule an &ldquo;Embedded Cryptography &amp; Flash Security Bootcamp&rdquo; prior to national hackathons.
           </div>
         </div>
       </div>
