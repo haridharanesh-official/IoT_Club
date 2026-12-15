@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
 import { createClient } from '@/utils/supabase/server'
 import { resolveUserDestination } from '@/lib/auth/server'
-import { TeacherPortal } from "@/components/teacher/TeacherPortal"
 import AssessmentSummary from '@/components/recruitment/AssessmentSummary'
 
 export const dynamic = 'force-dynamic'
@@ -24,10 +24,42 @@ export default async function TeacherPage() {
     redirect(destination)
   }
 
-  const { data: assessments, error } = await supabase.rpc('faculty_lab_assessments')
-  return <>
-    <section className="mx-auto max-w-7xl space-y-3 px-4 pt-8 sm:px-6">
-      <h1 className="text-xl font-bold">Member self assessments</h1>
+  const [{ data: assessments, error }, mentees, sessions] = await Promise.all([
+    supabase.rpc('faculty_lab_assessments'),
+    supabase.from('teacher_assignments').select('student_id, profiles!teacher_assignments_student_id_fkey(full_name)')
+      .eq('teacher_id', user.id).order('assigned_at', { ascending: false }),
+    supabase.from('attendance_sessions').select('id, title, starts_at')
+      .eq('created_by', user.id).order('starts_at', { ascending: false }).limit(15),
+  ])
+  const sessionDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
+  return (
+    <section className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
+      <h1 className="text-3xl font-bold">Faculty dashboard</h1>
+      <nav aria-label="Faculty tools" className="flex flex-wrap gap-4">
+        <Link href="/teacher/hardware" className="font-semibold text-emerald-800 underline">Equipment requests</Link>
+        <Link href="/teacher/analytics" className="font-semibold text-emerald-800 underline">Assessment analytics</Link>
+        <Link href="/projects" className="font-semibold text-emerald-800 underline">Mentored projects</Link>
+      </nav>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <section className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-bold">Assigned students</h2>
+          {mentees.error ? <p role="alert">Mentoring assignments could not be loaded.</p>
+            : mentees.data.length ? <ul className="list-disc pl-5">
+              {mentees.data.map((mentee) => {
+                const student = Array.isArray(mentee.profiles) ? mentee.profiles[0] : mentee.profiles
+                return <li key={mentee.student_id}>{student?.full_name ?? 'Student member'}</li>
+              })}
+            </ul> : <p>No students have been assigned to you.</p>}
+        </section>
+        <section className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-bold">Recent attendance sessions</h2>
+          {sessions.error ? <p role="alert">Attendance sessions could not be loaded.</p>
+            : sessions.data.length ? <ul className="list-disc pl-5">
+              {sessions.data.map((session) => <li key={session.id}>{session.title} · {sessionDate.format(new Date(session.starts_at))}</li>)}
+            </ul> : <p>No attendance sessions have been recorded.</p>}
+        </section>
+      </div>
+      <h2 className="text-xl font-bold">Member self assessments</h2>
       {error ? <p role="alert">Assessments could not be loaded.</p>
         : assessments?.length ? assessments.map((row: { registration_id: string; full_name: string; self_assessment: unknown }) => (
           <details key={row.registration_id} className="space-y-3 rounded-lg border border-slate-200 bg-white p-3 text-sm">
@@ -36,6 +68,5 @@ export default async function TeacherPage() {
           </details>
         )) : <p>No approved members have submitted a structured assessment.</p>}
     </section>
-    <TeacherPortal />
-  </>
+  )
 }

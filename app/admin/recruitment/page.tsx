@@ -1,5 +1,5 @@
-import { AdminPortal } from "@/components/admin/AdminPortal";
+import { redirect } from 'next/navigation'
 
 export default function RecruitmentAdminPage() {
-  return <AdminPortal />;
+  redirect('/admin/membership?status=PENDING')
 }
