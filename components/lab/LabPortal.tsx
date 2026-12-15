@@ -157,13 +157,11 @@ export const LabPortal: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 font-bold mb-1">
-            <span>PHYSICAL COMPUTING INFRASTRUCTURE</span>
-            <span>•</span>
-            <span className="text-emerald-600">268 REGISTERED ASSETS</span>
+            <span>LAB MANAGEMENT DEMONSTRATION</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">IoT Laboratory Management Portal</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Component tracking, QR checkouts, workstation scheduling, and real-time environmental telemetry.
+            Explore sample equipment records, workstation booking, and simulated telemetry.
           </p>
         </div>
 
@@ -186,7 +184,7 @@ export const LabPortal: React.FC = () => {
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-emerald-200 text-emerald-800 hover:bg-emerald-50 text-xs font-semibold shadow-xs transition"
           >
             <Radio className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
-            <span>Live Telemetry Stream ({telemetry.temperatureC}°C)</span>
+            <span>Telemetry Simulator</span>
           </Link>
         </div>
       </div>
@@ -197,7 +195,7 @@ export const LabPortal: React.FC = () => {
           { key: "inventory", label: `Hardware Inventory (${hardwareAssets.length})`, icon: <Boxes className="w-3.5 h-3.5" /> },
           { key: "myhardware", label: `In My Possession (${myIssuedAssets.length})`, icon: <Cpu className="w-3.5 h-3.5" /> },
           { key: "booking", label: "Workstation Booking", icon: <Calendar className="w-3.5 h-3.5" /> },
-          { key: "live", label: "Live Telemetry Preview", icon: <Radio className="w-3.5 h-3.5" /> },
+          { key: "live", label: "Simulated Telemetry", icon: <Radio className="w-3.5 h-3.5" /> },
         ].map((t) => (
           <button
             key={t.key}
@@ -598,10 +596,10 @@ export const LabPortal: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-                <h3 className="font-bold text-slate-900 text-base">Live Lab Environmental Telemetry</h3>
+                <h3 className="font-bold text-slate-900 text-base">Simulated Lab Environmental Telemetry</h3>
               </div>
               <p className="text-xs text-slate-500 mt-0.5 font-mono">
-                Topic: iotclub/lab/sensors/telemetry • Updated every 4s
+                Sample readings are generated every four seconds.
               </p>
             </div>
             <Link

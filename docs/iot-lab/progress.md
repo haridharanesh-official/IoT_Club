@@ -14,6 +14,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Replaced the registration wizard with four basic fields and a choice-based self assessment. Added assessment editing, faculty review, administrator filters, and Sheets row mapping.
 - Applied the read-only health RPC to the linked Supabase project and verified that it returns true.
 - Applied the structured self-assessment migration after verifying registration, consent, authorized updates, and outbox enqueueing in a rolled-back transaction.
+- Marked existing lab telemetry as a simulation throughout its navigation and screens and replaced the inaccurate announcement about equipment checkout.
 
 ## Pending tasks
 

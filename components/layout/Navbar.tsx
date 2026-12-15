@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
           { label: "Project Workspace", href: "/projects" },
           { label: "Student Dashboard", href: "/dashboard" },
           { label: "Teams & Recruitment", href: "/projects/teams" },
-          { label: "Live Lab Telemetry", href: "/lab/live" },
+          { label: "Telemetry Simulator", href: "/lab/live" },
           { label: "Challenges", href: "/challenges" },
         ];
       case "ADMIN":
@@ -78,7 +78,7 @@ export const Navbar: React.FC = () => {
           { label: "Projects Governance", href: "/projects" },
           { label: "Recruitment Kanban", href: "/admin/recruitment" },
           { label: "Hardware Inventory", href: "/lab/inventory" },
-          { label: "Live Lab Telemetry", href: "/lab/live" },
+          { label: "Telemetry Simulator", href: "/lab/live" },
           { label: "Audit Logs", href: "/admin/audit" },
           { label: "Verify Cert", href: "/verify" },
         ];

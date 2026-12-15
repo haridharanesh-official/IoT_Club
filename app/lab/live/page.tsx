@@ -36,7 +36,7 @@ export default function LiveLabPage() {
 
         <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono font-bold text-emerald-800">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>MQTT Ingestion Active (RPi Gateway)</span>
+          <span>Simulation</span>
         </div>
       </div>
 
@@ -44,18 +44,16 @@ export default function LiveLabPage() {
       <div className="border-b border-slate-200 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 font-bold mb-1">
-            <span>EDGE TELEMETRY BROKER</span>
-            <span>•</span>
-            <span className="text-emerald-600">BROKER: MOSQUITTO 2.0.18</span>
+            <span>TELEMETRY DEMONSTRATION</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Live IoT Lab Telemetry Center</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">IoT Lab Telemetry Simulator</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Real-time environmental sensor feeds, workbench power consumption, and active ESP32 edge nodes.
+            Sample environmental readings, workbench power estimates, and edge-node activity generated in your browser.
           </p>
         </div>
 
         <div className="text-right font-mono text-xs text-slate-500">
-          <div>Last Ingestion: <span className="text-slate-900 font-bold">{new Date(telemetry.lastUpdated).toLocaleTimeString()}</span></div>
+          <div>Last simulated update <span className="text-slate-900 font-bold" suppressHydrationWarning>{new Date(telemetry.lastUpdated).toLocaleTimeString()}</span></div>
           <div className="text-emerald-700 text-[10px] font-semibold">Simulated MQTT Telemetry</div>
         </div>
       </div>
@@ -203,7 +201,7 @@ export default function LiveLabPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Terminal className="w-4 h-4 text-emerald-600" />
-            <h3 className="font-bold text-slate-900 text-sm">Real-Time MQTT Message Stream (Raspberry Pi Gateway)</h3>
+            <h3 className="font-bold text-slate-900 text-sm">Example MQTT messages</h3>
           </div>
           <span className="text-[10px] font-mono text-slate-500">
             Topic: <code className="text-emerald-700 font-bold">iotclub/lab/sensors/telemetry</code>
@@ -235,10 +233,6 @@ export default function LiveLabPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-slate-500">
-          <span>Architectural Rule: Frontend connects via secure WebSockets / Ingestion API; Mosquitto credentials are never exposed to browser.</span>
-          <span className="text-emerald-700 font-bold font-mono">TLS 1.3 Active</span>
-        </div>
       </div>
     </div>
   );
