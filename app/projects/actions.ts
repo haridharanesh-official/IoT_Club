@@ -25,3 +25,17 @@ export async function addProjectMember(_previous: string, formData: FormData) {
   revalidatePath('/projects/teams')
   return 'Project team updated.'
 }
+
+export async function saveProjectTask(_previous: string, form: FormData) {
+  const get = (key: string) => String(form.get(key) ?? '').trim()
+  const supabase = await createClient()
+  const result = get('task')
+    ? await supabase.rpc('set_lab_project_task_status', { p_task: get('task'), p_status: get('status') })
+    : await supabase.rpc('assign_lab_project_task', {
+      p_project: get('project'), p_registration: get('registration'), p_title: get('title'), p_due: get('due') || null,
+    })
+  if (result.error) return 'The task could not be saved. Check the details and project permissions.'
+  revalidatePath('/projects/teams')
+  revalidatePath('/dashboard')
+  return 'Task saved.'
+}

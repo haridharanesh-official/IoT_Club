@@ -26,6 +26,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Replaced the primary admin and faculty demo dashboards with live membership metrics, audit activity, mentoring assignments, attendance session summaries, and assessment counts.
 - Replaced demo learning routes with published courses, modules, and stored student progress and skills. Removed the fabricated student profile fallback and scripted mentor from the student dashboard.
 - Enabled administrator mentor assignments and faculty attendance recording for their own sessions and assigned students.
+- Added persistent project task assignments and status updates. Assigning a task creates a notification for the approved project member.
 
 ## Pending tasks
 
