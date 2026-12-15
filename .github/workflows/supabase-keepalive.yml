@@ -1,0 +1,23 @@
+name: Supabase database health
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  database-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_HEALTH_URL: ${{ secrets.SUPABASE_HEALTH_URL }}
+      SUPABASE_HEALTH_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_HEALTH_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/supabase-keepalive.mjs
