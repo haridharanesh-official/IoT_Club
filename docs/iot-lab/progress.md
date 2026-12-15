@@ -15,6 +15,9 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Applied the read-only health RPC to the linked Supabase project and verified that it returns true.
 - Applied the structured self-assessment migration after verifying registration, consent, authorized updates, and outbox enqueueing in a rolled-back transaction.
 - Marked existing lab telemetry as a simulation throughout its navigation and screens and replaced the inaccurate announcement about equipment checkout.
+- Verified the production mobile login and redirect to Google. Vercel reported the registration and telemetry commits ready in production.
+- Added and verified the five assessment headers on the live registration worksheet. All 12 existing registration IDs remained distinct and matched Supabase before the header change.
+- Verified that the health workflow is active and both required GitHub secret names are configured. The [manual database health run](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49487264158) succeeded.
 
 ## Pending tasks
 
@@ -33,9 +36,8 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Blockers and dependencies
 
-- GitHub Actions health dispatch requires `SUPABASE_HEALTH_URL` and `SUPABASE_HEALTH_PUBLISHABLE_KEY`.
 - Four existing applicants lack linked Google identities. Preserve legacy account recovery until they can link verified Google accounts.
-- Existing registration worksheets need the five headers in AC1:AG1 in this order: Technical Knowledge Level, Technical Experience, Technical Skills, Project Experience, Learning Objectives. The existing Areas of Interest column is reused. Preserve any occupied columns while upgrading the sheet.
+- End-to-end registration and profile edit verification requires a signed-in test Google account and an approved test membership. The database tests rolled back their temporary records, so they could not dispatch a live Sheets write.
 
 - Confirm the faculty sponsor, approval authority, and any submission deadline.
 - Obtain the active member and mentor capacity, available space, usable equipment, and funding ranges.
