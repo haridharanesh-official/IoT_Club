@@ -10,6 +10,7 @@ const sections = [
   ['Equipment inventory', '/lab/inventory'],
   ['Lab projects', '/projects'],
   ['Announcements', '/announcements'],
+  ['Events', '/events'],
 ] as const
 
 export default async function AdminPage() {
@@ -55,6 +56,16 @@ export default async function AdminPage() {
         <option value="ALL">All members</option><option value="STUDENT">Students</option>
         <option value="TEACHER">Faculty</option><option value="ADMIN">Administrators</option>
       </select></label>
+    </StaffOperationForm>
+    <h2 className="text-xl font-bold">Publish an event</h2>
+    <StaffOperationForm operation="event" label="Publish event">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label>Event title<input required name="title" maxLength={180} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+        <label>Starts at (IST)<input required name="start" type="datetime-local" className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+        <label>Venue<input name="venue" maxLength={180} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+        <label>Maximum participants<input name="capacity" type="number" min={1} max={10000} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+      </div>
+      <label className="block">Description<textarea name="description" rows={3} maxLength={2500} className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
     </StaffOperationForm>
   </section>
 }

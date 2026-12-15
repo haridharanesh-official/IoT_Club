@@ -28,6 +28,16 @@ export async function staffOperation(_previous: string, form: FormData) {
       })
       if (!result.error) revalidatePath('/announcements')
       break
+    case 'event': {
+      const local = get('start')
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) return 'Enter a valid event start time.'
+      result = await supabase.rpc('publish_lab_event', {
+        p_title: get('title'), p_description: get('description'), p_venue: get('venue'),
+        p_start: `${local}+05:30`, p_capacity: get('capacity') ? Number(get('capacity')) : null,
+      })
+      if (!result.error) revalidatePath('/events')
+      break
+    }
     default:
       return 'Unknown operation.'
   }
