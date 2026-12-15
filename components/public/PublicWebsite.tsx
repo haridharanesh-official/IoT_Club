@@ -232,20 +232,6 @@ export const PublicWebsite: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
-            {[
-              { label: "Hardware Inventory", val: "268+", sub: "Sensors, ESP32, RPi" },
-              { label: "Active Projects", val: "17", sub: "Working Prototypes" },
-              { label: "Hands-on Learning", val: "100%", sub: "Practical Silicon" },
-            ].map((stat, i) => (
-              <div key={i} className="glass-card p-4 rounded-2xl text-center">
-                <div className="text-2xl font-bold text-slate-900">{stat.val}</div>
-                <div className="text-xs font-semibold text-emerald-700 mt-0.5">{stat.label}</div>
-                <div className="text-[11px] text-slate-500">{stat.sub}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

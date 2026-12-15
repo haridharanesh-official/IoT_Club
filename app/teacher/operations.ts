@@ -38,6 +38,17 @@ export async function staffOperation(_previous: string, form: FormData) {
       if (!result.error) revalidatePath('/events')
       break
     }
+    case 'posting':
+      result = await supabase.rpc('publish_lab_posting', {
+        p_category: get('category'), p_title: get('title'), p_details: get('details'),
+        p_url: get('url'), p_close: get('close') || null,
+      })
+      if (!result.error) {
+        revalidatePath('/challenges')
+        revalidatePath('/opportunities')
+        revalidatePath('/achievements')
+      }
+      break
     default:
       return 'Unknown operation.'
   }

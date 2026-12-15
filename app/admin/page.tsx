@@ -57,6 +57,19 @@ export default async function AdminPage() {
         <option value="TEACHER">Faculty</option><option value="ADMIN">Administrators</option>
       </select></label>
     </StaffOperationForm>
+    <h2 className="text-xl font-bold">Publish a listing or achievement</h2>
+    <StaffOperationForm operation="posting" label="Publish listing">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label>Category<select name="category" className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3">
+          <option value="CHALLENGE">Lab challenge</option><option value="OPPORTUNITY">Member opportunity</option>
+          <option value="ACHIEVEMENT">Lab achievement</option>
+        </select></label>
+        <label>Title<input required name="title" maxLength={180} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+        <label>Application URL<input name="url" type="url" maxLength={1024} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+        <label>Closing date<input name="close" type="date" className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+      </div>
+      <label className="block">Details<textarea required name="details" rows={4} maxLength={2500} className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
+    </StaffOperationForm>
     <h2 className="text-xl font-bold">Publish an event</h2>
     <StaffOperationForm operation="event" label="Publish event">
       <div className="grid gap-3 sm:grid-cols-2">
