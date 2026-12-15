@@ -21,6 +21,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Added persistent personal and academic settings, a profile picture link, and dashboard notification preferences. Verified the approved-student write, protected fields, and Sheets outbox enqueue in a rolled-back database test. Applied the migration to production.
 - Added existing-account recovery by email without user creation. The Google linking callback checks that the linked identity belongs to the recovered account.
 - Replaced the project and team demonstration routes with persisted project proposals and team rosters. Verified duplicate prevention and denied non-member actions in a rolled-back database test.
+- Added exclusive Sheets worker claims, delayed retries, and revision checks that requeue changes made during a write. Verified stale claims, retry recovery, and worker-only access in a rolled-back database test.
 
 ## Pending tasks
 
@@ -41,6 +42,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 - Four existing applicants lack linked Google identities. Enable manual identity linking in hosted Supabase Auth and verify the recovery email callback, then have each applicant recover their own membership and link Google. Preserve legacy account recovery until completion.
 - End-to-end registration and profile edit verification requires a signed-in test Google account and an approved test membership. The database tests rolled back their temporary records, so they could not dispatch a live Sheets write.
+- To enable scheduled Sheets retries, configure the GitHub Actions repository secret `INTERNAL_SHEETS_SYNC_SECRET` to match the dedicated production Vercel worker secret, then manually run **Google Sheets outbox**.
 
 - Confirm the faculty sponsor, approval authority, and any submission deadline.
 - Obtain the active member and mentor capacity, available space, usable equipment, and funding ranges.

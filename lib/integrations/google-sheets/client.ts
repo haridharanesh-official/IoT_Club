@@ -122,6 +122,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     const token = await this.accessTokenProvider()
     const url = `https://sheets.googleapis.com/v4/spreadsheets/${path}`
     const res = await fetch(url, {
+      signal: AbortSignal.timeout(10_000),
       ...options,
       headers: {
         ...options.headers,
@@ -301,6 +302,7 @@ export async function getGoogleAccessToken(creds: ServiceAccountCredentials): Pr
   const assertion = `${message}.${signature}`
 
   const response = await fetch('https://oauth2.googleapis.com/token', {
+    signal: AbortSignal.timeout(10_000),
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({

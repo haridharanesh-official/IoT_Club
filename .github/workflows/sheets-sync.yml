@@ -1,0 +1,36 @@
+name: Google Sheets outbox
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: production-sheets-sync
+  cancel-in-progress: false
+
+jobs:
+  process-outbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      INTERNAL_SHEETS_SYNC_SECRET: ${{ secrets.INTERNAL_SHEETS_SYNC_SECRET }}
+    steps:
+      - name: Drain the production outbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$INTERNAL_SHEETS_SYNC_SECRET" ]]; then
+            echo "::error::Configure the INTERNAL_SHEETS_SYNC_SECRET repository secret."
+            exit 1
+          fi
+          result="$(curl --silent --show-error --fail --max-time 90 --request POST \
+            --header "Authorization: Bearer $INTERNAL_SHEETS_SYNC_SECRET" \
+            'https://iotclub.dpdns.org/api/internal/google-sheets/sync?batchSize=5')"
+          jq -e 'if .ok == true and .error == null then
+            {totalProcessed, succeeded, failed}
+            else error("Sheets worker could not process the outbox")
+            end' <<< "$result"
+          jq -e '.failed == 0' <<< "$result" > /dev/null

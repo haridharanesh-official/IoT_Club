@@ -114,75 +114,37 @@ export async function syncSingleApplication(
   supabase: SupabaseClient,
   adapter: GoogleSheetsAdapter,
   config: GoogleSheetsConfig,
-  applicationId: string
+  applicationId: string,
+  claimedAt?: string,
+  force = true,
 ): Promise<SheetSyncResult> {
-  let fullData: FullApplicationData | null = null
-
-  try {
-    fullData = await fetchFullApplicationData(supabase, applicationId)
-    const rowValues = mapApplicationToSheetRow(fullData)
-    const result = await upsertRegistrationRow(adapter, config, rowValues)
-
-    if (result.success) {
-      await supabase
-        .from('sheet_sync_logs')
-        .update({
-          sync_status: 'SYNCED',
-          synced_at: new Date().toISOString(),
-          error_message: null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('entity_type', 'MEMBERSHIP_APPLICATION')
-        .eq('entity_id', applicationId)
-
-      return result
-    }
-
-    const diagnosticError = addGoogleSheetsDiagnostic(
-      result.error || 'Unknown sync error',
-      config
-    )
-
-    await supabase
-      .from('sheet_sync_logs')
-      .update({
-        sync_status: 'FAILED',
-        error_message: diagnosticError,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('entity_type', 'MEMBERSHIP_APPLICATION')
-      .eq('entity_id', applicationId)
-
-    return {
-      ...result,
-      error: diagnosticError,
-    }
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err)
-    const annotated = addGoogleSheetsDiagnostic(errorMsg, config)
-    const sanitized = annotated.replace(
-      /(?:Bearer|token|secret|key|AIza)[^\s'"]+/gi,
-      '[REDACTED]'
-    )
-
-    await supabase
-      .from('sheet_sync_logs')
-      .update({
-        sync_status: 'FAILED',
-        error_message: sanitized,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('entity_type', 'MEMBERSHIP_APPLICATION')
-      .eq('entity_id', applicationId)
-
-    return {
-      success: false,
-      registrationId: fullData?.studentProfile?.registration_id,
-      error: sanitized,
+  let lease = claimedAt
+  if (!lease) {
+    const { data, error } = await supabase.rpc('claim_one_lab_sheet_job', { p_entity: applicationId, p_force: force })
+    if (error) return { success: false, error: 'Could not claim the spreadsheet sync job.' }
+    lease = data?.[0]?.last_attempt_at
+    if (!lease) {
+      const existing = await supabase.from('sheet_sync_logs').select('sync_status')
+        .eq('entity_type', 'MEMBERSHIP_APPLICATION').eq('entity_id', applicationId).maybeSingle()
+      if (existing.data?.sync_status === 'SYNCED') return { success: true }
+      return { success: false, error: 'Spreadsheet sync is already running or queued for retry.' }
     }
   }
-}
 
+  let result: SheetSyncResult
+  try {
+    const data = await fetchFullApplicationData(supabase, applicationId)
+    result = await upsertRegistrationRow(adapter, config, mapApplicationToSheetRow(data))
+  } catch {
+    result = { success: false, error: 'Could not load the registration or write to Google Sheets.' }
+  }
+  const failure = result.success ? null : addGoogleSheetsDiagnostic(result.error ?? 'Unknown sync error', config)
+  const { error: finishError } = await supabase.rpc('finish_lab_sheet_job', {
+    p_entity: applicationId, p_lease: lease, p_error: failure,
+  })
+  if (finishError) return { ...result, success: false, error: 'Could not record the spreadsheet sync result.' }
+  return failure ? { ...result, error: failure } : result
+}
 export async function processSheetSyncOutbox(
   supabase: SupabaseClient,
   adapter: GoogleSheetsAdapter,
@@ -216,7 +178,8 @@ export async function processSheetSyncOutbox(
       supabase,
       adapter,
       config,
-      job.entity_id
+      job.entity_id,
+      job.last_attempt_at
     )
 
     if (syncRes.success) {
