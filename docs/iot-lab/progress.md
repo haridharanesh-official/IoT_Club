@@ -17,12 +17,12 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Marked existing lab telemetry as a simulation throughout its navigation and screens and replaced the inaccurate announcement about equipment checkout.
 - Verified the production mobile login and redirect to Google. Vercel reported the registration and telemetry commits ready in production.
 - Added and verified the five assessment headers on the live registration worksheet. All 12 existing registration IDs remained distinct and matched Supabase before the header change.
-- Verified that the health workflow is active and both required GitHub secret names are configured. The [manual database health run](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49487264158) succeeded.
+- Verified that the health workflow is active and both required GitHub secrets are configured. The [first manual run on main](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49486193717) completed in 23 seconds. Its job log shows HTTP 200 on the first attempt and a successful probe step.
 
 ## Pending tasks
 
 - Validate Google sign-in and existing account linking in the browser. Expand profile settings beyond the existing profile editor and self-assessment editor.
-- Verify and extend Supabase workflows, Sheets integration, health monitoring, and deployment.
+- Verify live registration and profile writes to Sheets, and verify production releases.
 - Replace prototype portal workflows where production operation requires persistent records.
 
 - Validate the current club baseline and institutional approval route with club and faculty leads.
