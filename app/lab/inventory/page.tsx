@@ -1,5 +1,5 @@
-import { LabPortal } from "@/components/lab/LabPortal";
+import EquipmentInventory from '../inventory-view'
 
 export default function InventoryPage() {
-  return <LabPortal />;
+  return <EquipmentInventory />
 }

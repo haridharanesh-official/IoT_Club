@@ -22,6 +22,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Added existing-account recovery by email without user creation. The Google linking callback checks that the linked identity belongs to the recovered account.
 - Replaced the project and team demonstration routes with persisted project proposals and team rosters. Verified duplicate prevention and denied non-member actions in a rolled-back database test.
 - Added exclusive Sheets worker claims, delayed retries, and revision checks that requeue changes made during a write. Verified stale claims, retry recovery, and worker-only access in a rolled-back database test.
+- Replaced prototype inventory and hardware routes with real equipment records, booking requests, staff checkout, and returns. Verified conflict detection, idempotent requests, and permission checks, and applied the production migration. Real assets are added by an administrator.
 
 ## Pending tasks
 
