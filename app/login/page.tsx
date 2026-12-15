@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { signInWithGoogle } from '@/lib/auth/client'
 
 export default function LoginPage() {
@@ -38,6 +39,7 @@ export default function LoginPage() {
           className="min-h-11 w-full rounded-lg border border-slate-300 px-4 font-semibold hover:bg-slate-50 disabled:opacity-60">
           {busy ? 'Connecting to Google…' : 'Continue with Google'}
         </button>
+        <Link href="/auth/recover" className="block text-sm text-emerald-800 underline">Recover an existing membership</Link>
       </div>
     </div>
   )

@@ -10,10 +10,17 @@ function isSafeRelativeUrl(url: string | null): boolean {
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
   const origin = request.nextUrl.origin
+  const linkUser = request.cookies.get('iot_google_link_uid')?.value
+  const linkFailed = () => {
+    const response = NextResponse.redirect(new URL('/auth/link-google?error=unavailable', origin))
+    response.cookies.set('iot_google_link_uid', '', { maxAge: 0, path: '/auth/callback' })
+    return response
+  }
 
   // 1. Check for provider-level errors or cancellations
   const providerError = searchParams.get('error') || searchParams.get('error_description')
   if (providerError) {
+    if (linkUser) return linkFailed()
     return NextResponse.redirect(new URL('/login?auth_error=cancelled', origin))
   }
 
@@ -23,6 +30,7 @@ export async function GET(request: NextRequest) {
   const rawNext = searchParams.get('next')
 
   if (!code) {
+    if (linkUser) return linkFailed()
     return NextResponse.redirect(new URL('/login?auth_error=invalid_link', origin))
   }
 
@@ -30,11 +38,24 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient()
     const { error } = await supabase.auth.exchangeCodeForSession(code, flowId ? { flowId } : undefined)
     if (error) {
+      if (linkUser) return linkFailed()
       return NextResponse.redirect(new URL('/login?auth_error=invalid_link', origin))
     }
 
     // 3. Determine authoritative server-side destination
     const destination = await resolveUserDestination()
+    if (linkUser) {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user?.id !== linkUser || !user.identities?.some(({ provider }) => provider === 'google')) {
+        return linkFailed()
+      }
+      const response = NextResponse.redirect(new URL(destination, origin))
+      response.cookies.set('iot_google_link_uid', '', { maxAge: 0, path: '/auth/callback' })
+      return response
+    }
+    if (rawNext === '/auth/link-google' && destination !== '/login') {
+      return NextResponse.redirect(new URL('/auth/link-google', origin))
+    }
 
     // 4. If an internal next URL was requested and destination allows it, preserve it
     let target = destination
@@ -50,6 +71,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.redirect(new URL(target, origin))
   } catch {
+    if (linkUser) return linkFailed()
     return NextResponse.redirect(new URL('/login?auth_error=unavailable', origin))
   }
 }

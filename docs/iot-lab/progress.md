@@ -19,6 +19,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Added and verified the five assessment headers on the live registration worksheet. All 12 existing registration IDs remained distinct and matched Supabase before the header change.
 - Verified that the health workflow is active and both required GitHub secrets are configured. The [first manual run on main](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49486193717) completed in 23 seconds. Its job log shows HTTP 200 on the first attempt and a successful probe step.
 - Added persistent personal and academic settings, a profile picture link, and dashboard notification preferences. Verified the approved-student write, protected fields, and Sheets outbox enqueue in a rolled-back database test. Applied the migration to production.
+- Added existing-account recovery by email without user creation. The Google linking callback checks that the linked identity belongs to the recovered account.
 
 ## Pending tasks
 
@@ -37,7 +38,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Blockers and dependencies
 
-- Four existing applicants lack linked Google identities. Preserve legacy account recovery until they can link verified Google accounts.
+- Four existing applicants lack linked Google identities. Enable manual identity linking in hosted Supabase Auth and verify the recovery email callback, then have each applicant recover their own membership and link Google. Preserve legacy account recovery until completion.
 - End-to-end registration and profile edit verification requires a signed-in test Google account and an approved test membership. The database tests rolled back their temporary records, so they could not dispatch a live Sheets write.
 
 - Confirm the faculty sponsor, approval authority, and any submission deadline.
