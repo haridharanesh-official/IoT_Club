@@ -29,7 +29,7 @@ export const AIMentorModal: React.FC<{ isOpen: boolean; onClose: () => void }> =
     {
       id: "msg-1",
       sender: "mentor",
-      text: "Hello! I am your IoT Club Technical Assistant. I can help you debug hardware circuits (I2C/SPI), troubleshoot FreeRTOS firmware, configure Mosquitto MQTT brokers, and guide your next learning track. How can I help with your hardware today?",
+      text: "Hello! I am your IoT Lab Technical Assistant. I can help you debug hardware circuits (I2C/SPI), troubleshoot FreeRTOS firmware, configure Mosquitto MQTT brokers, and guide your next learning track. How can I help with your hardware today?",
       timestamp: "Just now",
     },
   ]);
@@ -100,7 +100,7 @@ export const AIMentorModal: React.FC<{ isOpen: boolean; onClose: () => void }> =
         reply = {
           id: `bot-${Date.now()}`,
           sender: "mentor",
-          text: "Great progress! After mastering Arduino basics (blocking loops, analogRead, digitalRead), here is your verified learning progression in the IoT Club:\n\n1. Step 1: ESP32 Microcontroller Architecture - transition from single-core blocking code to dual-core FreeRTOS tasks (Pinned to Core 0 for Wi-Fi and Core 1 for sensors).\n2. Step 2: IoT Networking - connect via Mosquitto MQTT broker with JSON payloads and implement Last Will Testament (LWT).\n3. Step 3: Single Board Computers (Raspberry Pi & Linux) - learn headless Linux CLI, setup Docker edge containers, and build a local telemetry gateway.\n\nWould you like to explore Track 2: Embedded Systems now?",
+          text: "Great progress! After mastering Arduino basics (blocking loops, analogRead, digitalRead), here is your verified learning progression in the IoT Lab:\n\n1. Step 1: ESP32 Microcontroller Architecture - transition from single-core blocking code to dual-core FreeRTOS tasks (Pinned to Core 0 for Wi-Fi and Core 1 for sensors).\n2. Step 2: IoT Networking - connect via Mosquitto MQTT broker with JSON payloads and implement Last Will Testament (LWT).\n3. Step 3: Single Board Computers (Raspberry Pi & Linux) - learn headless Linux CLI, setup Docker edge containers, and build a local telemetry gateway.\n\nWould you like to explore Track 2: Embedded Systems now?",
           timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
           recommendedModule: {
             title: "Track 2: Embedded Systems - FreeRTOS & Dual Core",
@@ -138,7 +138,7 @@ export const AIMentorModal: React.FC<{ isOpen: boolean; onClose: () => void }> =
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-slate-900 text-sm">IoT Club AI Mentor</h3>
+                <h3 className="font-bold text-slate-900 text-sm">IoT Lab AI Mentor</h3>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-mono font-semibold">
                   Online
                 </span>

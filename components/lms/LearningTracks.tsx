@@ -64,7 +64,7 @@ export const LearningTracks: React.FC = () => {
             <span>•</span>
             <span className="text-emerald-600 font-bold">8 STRUCTURED TRACKS</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">IoT Club Learning Management System</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">IoT Lab Learning Management System</h1>
           <p className="text-xs text-slate-500 mt-1">
             Concept → Simulation → Hardware Exercise → Mini Project → Teacher Evaluation → Skill Unlocked.
           </p>

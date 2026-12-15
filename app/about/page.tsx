@@ -31,7 +31,7 @@ export default function AboutPage() {
             href="/register"
             className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs shadow-xs transition"
           >
-            Join IoT Club
+            Join IoT Lab
           </Link>
           <Link
             href="/#roadmap"
@@ -48,7 +48,7 @@ export default function AboutPage() {
           <span className="text-xs font-mono font-bold text-emerald-700 uppercase">Core Identity</span>
           <h2 className="text-2xl font-bold text-slate-900">Beyond the Classroom</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            The Internet of Things Club bridges the gap between <strong>academic learning and industry requirements</strong> through structured technical training and real-world development activities.
+            The Internet of Things Lab bridges the gap between <strong>academic learning and industry requirements</strong> through structured technical training and real-world development activities.
           </p>
           <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-xs text-emerald-900 font-medium">
             Our goal is to help students develop the ability to <strong>design, build, test and demonstrate complete IoT systems</strong>.
@@ -151,7 +151,7 @@ export default function AboutPage() {
         </div>
 
         <div className="p-4 rounded-2xl bg-white/90 border border-indigo-200 text-xs text-slate-700">
-          Student Ambassadors represent the IoT Club at: <strong className="text-slate-900">Inter-college events, Technical forums, and Institutional activities</strong>.
+          Student Ambassadors represent the IoT Lab at: <strong className="text-slate-900">Inter-college events, Technical forums, and Institutional activities</strong>.
         </div>
       </div>
 

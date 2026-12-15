@@ -82,7 +82,7 @@ export const Footer: React.FC = () => {
                 href="/register"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs shadow-xs shadow-emerald-500/30 transition"
               >
-                <span>Join IoT Club</span>
+                <span>Join IoT Lab</span>
                 <Sparkles className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
           {/* Col 1: Club */}
           <div className="space-y-2.5">
             <h4 className="font-semibold text-xs uppercase tracking-wider text-emerald-700 font-mono">
-              Club
+              Lab
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
@@ -131,7 +131,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/register" className="hover:text-emerald-700 transition font-semibold text-emerald-600">Join Club</Link>
+                <Link href="/register" className="hover:text-emerald-700 transition font-semibold text-emerald-600">Join the Lab</Link>
               </li>
               <li>
                 <Link href="/events" className="hover:text-emerald-700 transition">Events</Link>

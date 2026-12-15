@@ -127,7 +127,7 @@ export const PublicWebsite: React.FC = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-semibold">Sri Shakthi Institute of Engineering and Technology</span>
                 <span className="text-emerald-300">•</span>
-                <span className="text-emerald-600">IoT Club</span>
+                <span className="text-emerald-600">IoT Lab</span>
               </div>
 
               {/* Main Heading */}
@@ -165,7 +165,7 @@ export const PublicWebsite: React.FC = () => {
                   href="/register"
                   className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md shadow-emerald-500/25 transition-all hover:translate-y-[-1px]"
                 >
-                  <span>Join IoT Club</span>
+                  <span>Join IoT Lab</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -459,7 +459,7 @@ export const PublicWebsite: React.FC = () => {
             Ready to Build the Future?
           </h2>
           <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-            No previous IoT experience required. Whether you want to program your first microcontroller or build an edge AI system, the IoT Club is here for you.
+            No previous IoT experience required. Whether you want to program your first microcontroller or build an edge AI system, the IoT Lab is here for you.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -467,7 +467,7 @@ export const PublicWebsite: React.FC = () => {
               href="/register"
               className="px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md shadow-emerald-500/25 transition hover:translate-y-[-1px]"
             >
-              Join the IoT Club →
+              Join the IoT Lab →
             </Link>
             <Link
               href="/register"

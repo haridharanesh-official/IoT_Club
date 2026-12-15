@@ -67,7 +67,7 @@ export const initialClubMetrics: ClubMetrics = {
 };
 
 export const initialSystemAnnouncement: SystemAnnouncement = {
-  title: "IoT Club Active Operations & Spring Sprint 2026",
+  title: "IoT Lab Active Operations & Spring Sprint 2026",
   message: "Admin controls and physical equipment checkout tracking are live. All project leads must submit bi-weekly progress updates.",
   type: "info",
   active: true,

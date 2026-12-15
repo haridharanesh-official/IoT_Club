@@ -29,7 +29,7 @@ export default function AchievementsPage() {
     },
     {
       title: "Best University Open Hardware Chapter",
-      team: "IoT Club Technical Community",
+      team: "IoT Lab Technical Community",
       category: "Institutional",
       desc: "Recognized for maintaining over 1,200 open-source GitHub contributions and facilitating 21 hands-on hardware workshops.",
       year: "2025",

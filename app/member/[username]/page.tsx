@@ -44,7 +44,7 @@ export default async function MemberProfilePage({ params }: MemberProfilePagePro
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to IoT Club</span>
+          <span>Back to IoT Lab</span>
         </Link>
       </div>
     );
@@ -79,7 +79,7 @@ export default async function MemberProfilePage({ params }: MemberProfilePagePro
                 </span>
               </div>
               <p className="text-sm text-emerald-300 font-medium mt-1">
-                {member.headline || "IoT Club Member • Hardware & Firmware Specialist"}
+                {member.headline || "IoT Lab Member • Hardware & Firmware Specialist"}
               </p>
               {member.bio && (
                 <p className="text-xs text-slate-200 mt-2 max-w-xl leading-relaxed">{member.bio}</p>
@@ -129,7 +129,7 @@ export default async function MemberProfilePage({ params }: MemberProfilePagePro
           <div>
             <div className="text-[10px] font-mono text-emerald-300 uppercase">Department</div>
             <div className="text-sm font-bold text-white font-mono mt-0.5">
-              {member.department || "IoT Club"}
+              {member.department || "IoT Lab"}
             </div>
           </div>
           <div>
@@ -218,7 +218,7 @@ export default async function MemberProfilePage({ params }: MemberProfilePagePro
               </span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="font-bold text-slate-900">IoT Club Foundation Membership</div>
+            <div className="font-bold text-slate-900">IoT Lab Foundation Membership</div>
             <div className="text-[11px] text-slate-500">Verified On-Campus Active Status</div>
           </div>
         </div>

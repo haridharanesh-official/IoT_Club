@@ -4,11 +4,11 @@ import { IoTAppProvider } from "@/lib/store";
 import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { defaultClubConfig } from "@/lib/clubConfig";
 
 export const metadata: Metadata = {
-  title: "Internet of Things Club — Sri Shakthi Institute of Engineering and Technology",
-  description:
-    "A student-driven technical community focused on transforming ideas into intelligent, connected systems through IoT, Embedded Systems, Sensors, Microcontrollers, Wireless Communication, Robotics, Automation, Cloud Computing and Edge Computing.",
+  title: `${defaultClubConfig.clubName} — ${defaultClubConfig.collegeName}`,
+  description: defaultClubConfig.description,
 };
 
 export default function RootLayout({

@@ -275,7 +275,7 @@ export const ProjectHub: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 font-bold mb-1">
-            <span>IoT CLUB PROJECT WORKSPACE & REVIEW HUB</span>
+            <span>IoT LAB PROJECT WORKSPACE & REVIEW HUB</span>
             <span>•</span>
             <span className="text-emerald-600">{projects.length} ACTIVE PROJECTS</span>
           </div>
@@ -1448,7 +1448,7 @@ export const ProjectHub: React.FC = () => {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-extrabold text-base text-slate-900">
-                  Submit Project to IoT Club Portal
+                  Submit Project to IoT Lab Portal
                 </h3>
                 <p className="text-[11px] text-slate-500">
                   Register your team&apos;s project for R1 faculty review and live GitHub tracking.

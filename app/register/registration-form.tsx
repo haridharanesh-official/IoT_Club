@@ -547,7 +547,7 @@ export default function RegistrationForm({
       <div className="mb-6 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-mono font-bold text-emerald-700 tracking-wider uppercase">
-            IoT Club Registration Portal
+            IoT Lab Registration Portal
           </p>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -565,7 +565,7 @@ export default function RegistrationForm({
         </div>
 
         <p className="text-xs text-slate-500">
-          Complete all 5 steps to apply for IoT Club membership. Account creation is integrated in Step 4.
+          Complete all 5 steps to apply for IoT Lab membership. Account creation is integrated in Step 4.
         </p>
 
         {/* Visual Progress Bar */}
@@ -1027,7 +1027,7 @@ export default function RegistrationForm({
               <div className="border-b border-slate-100 pb-2">
                 <h2 className="text-base font-bold text-slate-900">Step 4 — Create Student Account</h2>
                 <p className="text-xs text-slate-500">
-                  This email and password will be used to sign in to the IoT Club student portal.
+                  This email and password will be used to sign in to the IoT Lab student portal.
                 </p>
               </div>
 
@@ -1356,7 +1356,7 @@ export default function RegistrationForm({
                     onChange={(e) => update('consent_rules', e.target.checked)}
                     className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
                   />
-                  <span>I agree to adhere to the IoT Club rules, code of conduct, and guidelines. *</span>
+                  <span>I agree to adhere to the IoT Lab rules, code of conduct, and guidelines. *</span>
                 </label>
 
                 <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">

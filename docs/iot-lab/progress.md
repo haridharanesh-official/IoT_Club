@@ -2,14 +2,19 @@
 
 ## Current phase
 
-Phase 1 · Assessment and strategic planning. The initial gap analysis is complete. Institutional validation is pending.
+Platform transformation · Continuous implementation. Institutional assessment remains open alongside the software work.
 
 ## Completed tasks
 
 - 15 December 2026 · Reviewed the repository and documented the ten transformation gaps, evidence needs, strategic priorities, risks, and phase exit criteria. [Phase 1 gap analysis](../iot-lab-gap-analysis.md)
 - 15 December 2026 · Established this tracker for task status, decisions, and dependencies.
+- Updated IoT Lab branding across the website, dashboards, authentication and registration screens, and tracked email templates.
 
 ## Pending tasks
+
+- Implement Google-only sign-in, five-field registration, and persistent profile settings.
+- Verify and extend Supabase workflows, Sheets integration, health monitoring, and deployment.
+- Replace prototype portal workflows where production operation requires persistent records.
 
 - Validate the current club baseline and institutional approval route with club and faculty leads.
 - Compare pilot candidates and agree the recommended scope, resource needs, and success criteria.
@@ -28,4 +33,4 @@ Phase 1 · Assessment and strategic planning. The initial gap analysis is comple
 
 ## Next task
 
-Capture the current-state facts from club and faculty leads. Record each confirmed fact with its source and date, then use the baseline to propose a pilot scope for approval.
+Implement Google sign-in and five-field registration while preserving existing membership records and role-based routing.

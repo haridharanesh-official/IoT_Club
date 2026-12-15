@@ -561,7 +561,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ membershipStats }) => 
             <span className="text-emerald-600">FULL CONTROL COMMAND CENTER</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-            <span>IoT Club Administrator Console</span>
+            <span>IoT Lab Administrator Console</span>
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono text-xs font-bold">
               SUPER_ADMIN
             </span>
@@ -1833,7 +1833,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ membershipStats }) => 
                   value={candidateForm.whyJoin}
                   onChange={(e) => setCandidateForm({ ...candidateForm, whyJoin: e.target.value })}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"
-                  placeholder="Motivation to join IoT Club..."
+                  placeholder="Motivation to join IoT Lab..."
                 />
               </div>
 

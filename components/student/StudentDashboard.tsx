@@ -202,7 +202,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
                 Welcome back, {profile.fullName} 👋
               </h1>
               <p className="text-xs text-slate-500 mt-0.5 max-w-xl">
-                {profile.headline || "IoT Club Student Member • Specializing in Embedded Systems & Connected Hardware"}
+                {profile.headline || "IoT Lab Student Member • Specializing in Embedded Systems & Connected Hardware"}
               </p>
             </div>
           </div>
@@ -641,7 +641,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
                   type="text"
                   value={editForm.headline}
                   onChange={(e) => setEditForm({ ...editForm, headline: e.target.value })}
-                  placeholder="e.g. Embedded Firmware Engineer | IoT Club Core"
+                  placeholder="e.g. Embedded Firmware Engineer | IoT Lab Core"
                   maxLength={150}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 />

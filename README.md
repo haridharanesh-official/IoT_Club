@@ -1,15 +1,15 @@
-# IoT Club Learning, Innovation & Lab Management Platform
+# IoT Lab Learning, Innovation & Lab Management Platform
 
 > **We Learn. We Build. We Innovate.**
 
-A modern, production-ready digital operating system for university IoT clubs covering the entire student journey:
+A digital platform for the Sri Shakthi IoT Lab covering the student journey:
 **Discover → Apply → Get Selected → Learn → Practice → Build → Lab Inventory → Collaborate → Compete → Get Certified → Mentor Others**
 
 ---
 
 ## 1. Overview & Purpose
 
-The **IoT Club Platform** is an enterprise-grade digital portal engineered to streamline the operations, learning tracks, hardware inventory, and administrative workflows of college technology clubs. 
+The **IoT Lab Platform** supports membership, learning tracks, and student portfolios. The project, inventory, and faculty screens also include prototype workflows.
 
 Built with **Next.js 15+ (App Router)**, **TypeScript**, **Tailwind CSS**, and **Supabase (PostgreSQL)**, the system unites public club discovery, authenticated student portfolios, faculty evaluation centers, and administrative membership management into a single, high-performance platform.
 

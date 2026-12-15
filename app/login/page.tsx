@@ -67,8 +67,8 @@ export default function LoginPage() {
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-500 text-white flex items-center justify-center mx-auto shadow-md shadow-emerald-500/20">
             <Cpu className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Sri Shakthi IoT Club Portal</h1>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">Sign in with your registered college email and password to access your IoT Club account.</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Sri Shakthi IoT Lab Portal</h1>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">Sign in with your registered college email and password to access your IoT Lab account.</p>
         </div>
 
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">

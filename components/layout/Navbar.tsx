@@ -112,7 +112,7 @@ export const Navbar: React.FC = () => {
                   {defaultClubConfig.clubName}
                 </span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
-                  IoT Club
+                  IoT Lab
                 </span>
               </div>
               <p className="text-[11px] text-emerald-600 tracking-wide font-medium hidden sm:block">

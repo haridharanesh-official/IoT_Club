@@ -6,16 +6,16 @@ import { ClubConfig } from "./types";
  * Neutral placeholders are used so no fake external college or private contact is hardcoded.
  */
 export const defaultClubConfig: ClubConfig = {
-  clubName: "Internet of Things Club",
+  clubName: "Internet of Things Lab",
   subtitle: "Learn. Build. Connect. Innovate.",
   collegeName: "Sri Shakthi Institute of Engineering and Technology",
-  logoText: "IoT CLUB",
+  logoText: "IoT LAB",
   department: "Sri Shakthi Institute of Engineering and Technology",
   description:
-    "A student-driven technical community focused on transforming ideas into intelligent, connected systems through IoT, Embedded Systems, Sensors, Microcontrollers, Wireless Communication, Robotics, Automation, Cloud Computing and Edge Computing.",
+    "A student-driven lab for hands-on engineering, applied research, and connected systems at Sri Shakthi Institute of Engineering and Technology.",
   footerDescription:
-    "The Internet of Things Club at Sri Shakthi Institute of Engineering and Technology provides students with structured, hands-on learning in IoT, Embedded Systems, Robotics, Automation, Wireless Communication, Cloud and Edge Computing through training, projects, certifications, hackathons and real-world innovation.",
-  primaryContact: "Faculty Mentor / IoT Club Coordinator",
+    "The Internet of Things Lab at Sri Shakthi Institute of Engineering and Technology provides students with structured, hands-on learning in IoT, Embedded Systems, Robotics, Automation, Wireless Communication, Cloud and Edge Computing through training, projects, certifications, hackathons and real-world innovation.",
+  primaryContact: "Faculty Mentor / IoT Lab Coordinator",
   email: "iotclub.siet@gmail.com",
   address: "IoT & Embedded Systems Laboratory, Sri Shakthi Institute of Engineering and Technology, Coimbatore, Tamil Nadu",
   githubOrg: "iot-club-siet",

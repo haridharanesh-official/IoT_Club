@@ -163,7 +163,7 @@ export const RegistrationPortal: React.FC = () => {
             <span>•</span>
             <span className="text-emerald-600 font-bold">REGISTRATION OPEN</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">IoT Club Registration Portal</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">IoT Lab Registration Portal</h1>
           <p className="text-xs text-slate-500 mt-1">
             Submit your candidate application or track your recruitment pipeline status.
           </p>
