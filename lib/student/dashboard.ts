@@ -21,6 +21,8 @@ export interface StudentProfile {
   githubUrl: string | null
   linkedinUrl: string | null
   portfolioUrl: string | null
+  pictureUrl?: string | null
+  showNotifications?: boolean
   createdAt: string
 }
 
@@ -168,6 +170,8 @@ export async function getStudentDashboardData(
         github_url,
         linkedin_url,
         portfolio_url,
+        profile_picture_url,
+        show_dashboard_notifications,
         created_at
       )
     `)
@@ -202,6 +206,8 @@ export async function getStudentDashboardData(
     githubUrl: rawSp?.github_url || null,
     linkedinUrl: rawSp?.linkedin_url || null,
     portfolioUrl: rawSp?.portfolio_url || null,
+    pictureUrl: rawSp?.profile_picture_url ?? null,
+    showNotifications: rawSp?.show_dashboard_notifications ?? true,
     createdAt: profileRow.created_at,
   }
 

@@ -18,10 +18,11 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Verified the production mobile login and redirect to Google. Vercel reported the registration and telemetry commits ready in production.
 - Added and verified the five assessment headers on the live registration worksheet. All 12 existing registration IDs remained distinct and matched Supabase before the header change.
 - Verified that the health workflow is active and both required GitHub secrets are configured. The [first manual run on main](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49486193717) completed in 23 seconds. Its job log shows HTTP 200 on the first attempt and a successful probe step.
+- Added persistent personal and academic settings, a profile picture link, and dashboard notification preferences. Verified the approved-student write, protected fields, and Sheets outbox enqueue in a rolled-back database test. Applied the migration to production.
 
 ## Pending tasks
 
-- Validate Google sign-in and existing account linking in the browser. Expand profile settings beyond the existing profile editor and self-assessment editor.
+- Validate Google sign-in, ownership-based account linking, and profile persistence in the browser.
 - Verify live registration and profile writes to Sheets, and verify production releases.
 - Replace prototype portal workflows where production operation requires persistent records.
 
@@ -45,4 +46,4 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Next task
 
-Verify live registration and profile synchronization, then expand profile settings and replace operational demo workflows.
+Provide a verified account recovery and linking path, verify live registration and profile synchronization, and replace operational demo workflows.

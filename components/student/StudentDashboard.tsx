@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useIoTApp } from "@/lib/store";
 import { AIMentorModal } from "@/components/ai/AIMentorModal";
 import type { StudentDashboardData, StudentProfile } from "@/lib/student/dashboard";
@@ -179,7 +180,10 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white font-black text-xl flex items-center justify-center shadow-sm shrink-0">
-              {initials}
+              {profile.pictureUrl ? (
+                <Image src={profile.pictureUrl} alt="" width={56} height={56} unoptimized
+                  referrerPolicy="no-referrer" className="h-14 w-14 rounded-2xl object-cover" />
+              ) : initials}
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-emerald-700 font-bold mb-0.5">
@@ -216,7 +220,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
               <span>Edit Profile</span>
             </button>
             <Link href="/dashboard/assessment" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold">
-              Edit Self Assessment
+              Personal Settings and Self Assessment
             </Link>
 
             <Link
@@ -589,6 +593,18 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
           </div>
         )}
       </div>
+
+      {profile.showNotifications && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="text-lg font-bold">Recent notifications</h2>
+          {initialData?.notifications.length ? <ul className="mt-3 space-y-3">
+            {initialData.notifications.map((notification) => <li key={notification.id} className="text-sm">
+              <p className="font-semibold">{notification.title}</p>
+              <p className="text-slate-600">{notification.message}</p>
+            </li>)}
+          </ul> : <p className="mt-2 text-sm text-slate-600">No recent notifications.</p>}
+        </section>
+      )}
 
       {/* Edit Profile Modal */}
       {isEditModalOpen && (

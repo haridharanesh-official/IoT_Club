@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
+import { after } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
+import { syncSelfApplication } from '@/lib/integrations/google-sheets'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,6 +30,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 400 })
     }
 
+    after(async () => {
+      await syncSelfApplication(user.id)
+    })
     return NextResponse.json({ success: true, profile: data })
   } catch (err: any) {
     return NextResponse.json({ error: err.message || 'Internal server error' }, { status: 500 })
