@@ -191,6 +191,9 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
             <Link href="/dashboard/assessment" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold">
               Personal Settings and Self Assessment
             </Link>
+            <Link href="/announcements" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold">
+              Announcements
+            </Link>
 
             <Link
               href={`/member/${publicProfileSlug}`}

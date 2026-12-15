@@ -22,6 +22,12 @@ export async function staffOperation(_previous: string, form: FormData) {
         p_session: get('session'), p_student: get('student'), p_status: get('status'),
       })
       break
+    case 'announce':
+      result = await supabase.rpc('publish_lab_announcement', {
+        p_title: get('title'), p_message: get('message'), p_audience: get('audience'),
+      })
+      if (!result.error) revalidatePath('/announcements')
+      break
     default:
       return 'Unknown operation.'
   }

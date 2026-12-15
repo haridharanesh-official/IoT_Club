@@ -41,6 +41,7 @@ export default async function TeacherPage() {
         <Link href="/teacher/hardware" className="font-semibold text-emerald-800 underline">Equipment requests</Link>
         <Link href="/teacher/analytics" className="font-semibold text-emerald-800 underline">Assessment analytics</Link>
         <Link href="/projects" className="font-semibold text-emerald-800 underline">Mentored projects</Link>
+        <Link href="/announcements" className="font-semibold text-emerald-800 underline">Announcements</Link>
       </nav>
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">

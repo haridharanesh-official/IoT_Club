@@ -9,6 +9,7 @@ const sections = [
   ['Audit trail', '/admin/audit'],
   ['Equipment inventory', '/lab/inventory'],
   ['Lab projects', '/projects'],
+  ['Announcements', '/announcements'],
 ] as const
 
 export default async function AdminPage() {
@@ -46,5 +47,14 @@ export default async function AdminPage() {
           <label>Student registration ID<input required name="registration" maxLength={80} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
         </div>
       </StaffOperationForm> : <p>No faculty accounts are available.</p>}
+    <h2 className="text-xl font-bold">Publish an announcement</h2>
+    <StaffOperationForm operation="announce" label="Publish announcement">
+      <label className="block text-sm">Title<input name="title" required maxLength={180} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3" /></label>
+      <label className="block text-sm">Message<textarea name="message" required rows={4} maxLength={2500} className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
+      <label className="block text-sm">Audience<select name="audience" className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-3">
+        <option value="ALL">All members</option><option value="STUDENT">Students</option>
+        <option value="TEACHER">Faculty</option><option value="ADMIN">Administrators</option>
+      </select></label>
+    </StaffOperationForm>
   </section>
 }
