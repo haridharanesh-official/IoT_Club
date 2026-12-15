@@ -1,5 +1,17 @@
 import type { GoogleSheetsAdapter } from './types'
 
+function quoteWorksheet(title: string) {
+  return `'${title.replaceAll("'", "''")}'`
+}
+
+function columnName(count: number): string {
+  let name = ''
+  for (let column = count; column > 0; column = Math.floor((column - 1) / 26)) {
+    name = String.fromCharCode(65 + (column - 1) % 26) + name
+  }
+  return name
+}
+
 /**
  * GOOGLE AUTHENTICATION ARCHITECTURAL GUIDANCE:
  *
@@ -134,7 +146,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
       await this.fetchApi(`${spreadsheetId}:batchUpdate`, {
         method: 'POST',
         body: JSON.stringify({
-          requests: [{ addSheet: { properties: { title: sheetName } } }],
+          requests: [{ addSheet: { properties: { title: sheetName, gridProperties: { columnCount: headers.length } } } }],
         }),
       })
       // Write headers
@@ -143,7 +155,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
   }
 
   async getHeaders(spreadsheetId: string, sheetName: string): Promise<string[]> {
-    const range = encodeURIComponent(`${sheetName}!A1:AB1`)
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!1:1`)
     const data = await this.fetchApi(`${spreadsheetId}/values/${range}`)
     return (data.values && data.values[0]) || []
   }
@@ -153,7 +165,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     sheetName: string,
     registrationId: string
   ): Promise<number | null> {
-    const range = encodeURIComponent(`${sheetName}!A:A`)
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A:A`)
     const data = await this.fetchApi(`${spreadsheetId}/values/${range}`)
     const rows: string[][] = data.values || []
     for (let i = 1; i < rows.length; i++) {
@@ -169,9 +181,9 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     sheetName: string,
     values: (string | number)[]
   ): Promise<{ rowNumber: number }> {
-    const range = encodeURIComponent(`${sheetName}!A:AB`)
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A:${columnName(values.length)}`)
     const res = await this.fetchApi(
-      `${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED`,
+      `${spreadsheetId}/values/${range}:append?valueInputOption=RAW`,
       {
         method: 'POST',
         body: JSON.stringify({
@@ -191,8 +203,8 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     rowIndex: number,
     values: (string | number)[]
   ): Promise<void> {
-    const range = encodeURIComponent(`${sheetName}!A${rowIndex}:AB${rowIndex}`)
-    await this.fetchApi(`${spreadsheetId}/values/${range}?valueInputOption=USER_ENTERED`, {
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A${rowIndex}:${columnName(values.length)}${rowIndex}`)
+    await this.fetchApi(`${spreadsheetId}/values/${range}?valueInputOption=RAW`, {
       method: 'PUT',
       body: JSON.stringify({
         values: [values],

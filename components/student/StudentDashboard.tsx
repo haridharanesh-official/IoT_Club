@@ -215,6 +215,9 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialData 
               <Edit3 className="w-3.5 h-3.5 text-slate-500" />
               <span>Edit Profile</span>
             </button>
+            <Link href="/dashboard/assessment" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold">
+              Edit Self Assessment
+            </Link>
 
             <Link
               href={`/member/${publicProfileSlug}`}

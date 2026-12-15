@@ -1,4 +1,5 @@
 import { SupabaseClient } from '@supabase/supabase-js'
+import { assessmentOptions } from '../self-assessment'
 
 export type MembershipApplicationStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED'
 
@@ -21,6 +22,7 @@ export interface HydratedAdminApplication {
   previousIotExperience: boolean
   experienceDescription: string | null
   reasonForJoining: string | null
+  selfAssessment?: unknown
 
   // Student Profile
   userId: string
@@ -68,6 +70,9 @@ export interface ApplicationFilterParams {
   sort?: 'newest' | 'oldest' | 'registration_id' | 'name'
   page?: number
   pageSize?: number
+  assessmentSkill?: string
+  assessmentExperience?: string
+  assessmentInterest?: string
 }
 
 export interface PaginatedAdminApplications {
@@ -188,13 +193,22 @@ export async function getAdminMembershipApplications(
   let query = supabase
     .from('membership_applications')
     .select(
-      'id, registration_id, status, submitted_at, reviewed_at, reviewed_by, review_notes, skill_level, previous_iot_experience, experience_description, reason_for_joining, user_id, profiles!membership_applications_user_id_fkey(full_name, email)',
+      'id, registration_id, status, submitted_at, reviewed_at, reviewed_by, review_notes, skill_level, previous_iot_experience, experience_description, reason_for_joining, self_assessment, user_id, profiles!membership_applications_user_id_fkey(full_name, email)',
       { count: 'exact' }
     )
 
   if (status) {
     query = query.eq('status', status)
   }
+
+  const assessmentFilter: Record<string, string | string[]> = {}
+  const skill = assessmentOptions.skills.find((option) => option === params.assessmentSkill)
+  const interest = assessmentOptions.interests.find((option) => option === params.assessmentInterest)
+  const experience = assessmentOptions.experience.find((option) => option === params.assessmentExperience)
+  if (skill) assessmentFilter.skills = [skill]
+  if (interest) assessmentFilter.interests = [interest]
+  if (experience) assessmentFilter.experience = experience
+  if (Object.keys(assessmentFilter).length) query = query.contains('self_assessment', assessmentFilter)
 
   if (matchingUserIds !== null) {
     if (matchingUserIds.length === 0) {
@@ -324,6 +338,7 @@ export async function getAdminMembershipApplications(
       reviewerEmail: reviewer?.email || null,
       reviewNotes: item.review_notes,
       skillLevel: item.skill_level,
+      selfAssessment: item.self_assessment,
       previousIotExperience: item.previous_iot_experience,
       experienceDescription: item.experience_description,
       reasonForJoining: item.reason_for_joining,

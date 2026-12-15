@@ -99,8 +99,7 @@ export async function signInWithGoogle(redirectTo?: string): Promise<AuthResult>
       options: {
         redirectTo: callbackUrl.toString(),
         queryParams: {
-          access_type: 'offline',
-          prompt: 'consent',
+          prompt: 'select_account',
         },
       },
     })

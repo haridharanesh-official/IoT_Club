@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { mapApplicationToSheetRow, REGISTRATIONS_SHEET_HEADERS } from '../lib/integrations/google-sheets/mapper.ts'
+import { isAssessment } from '../lib/self-assessment.ts'
 
 function applicationFor(email) {
   return {
@@ -46,5 +47,35 @@ test('null register number maps to empty string and preserves 28 string columns'
   for (let i = 0; i < row.length; i++) {
     assert.equal(typeof row[i], 'string', `Column index ${i} must be a string`)
   }
+})
+
+test('beginner assessment maps readable cells and preserves the registration ID and leading zeros', () => {
+  const data = applicationFor('student@gmail.com')
+  const assessment = {
+    knowledge: 'Complete beginner',
+    experience: 'No experience',
+    interests: ['IoT', 'PCB Design'],
+    skills: ['None yet'],
+    projects: 'No previous projects',
+    objectives: ['Learn new technologies', 'Team collaboration'],
+  }
+  assert.equal(isAssessment(assessment), true)
+  assert.equal(isAssessment({ ...assessment, skills: ['None yet', 'Python'] }), false)
+  assert.equal(isAssessment({ ...assessment, skills: ['C', 'C'] }), false)
+  assert.equal(isAssessment({ ...assessment, interests: [] }), false)
+  data.studentProfile.register_number = '00017'
+  data.application.self_assessment = assessment
+  const row = mapApplicationToSheetRow(data)
+  assert.equal(row[0], data.application.registration_id)
+  assert.equal(row[1], '00017')
+  assert.equal(row[13], 'IoT, PCB Design')
+  assert.deepEqual(row.slice(28), [
+    'Complete beginner', 'No experience', 'None yet', 'No previous projects',
+    'Learn new technologies, Team collaboration',
+  ])
+  data.application.self_assessment = { ...assessment, skills: ['C', 'Python'] }
+  const updated = mapApplicationToSheetRow(data)
+  assert.equal(updated[0], row[0])
+  assert.equal(updated[30], 'C, Python')
 })
 

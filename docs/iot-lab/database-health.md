@@ -1,6 +1,6 @@
 # Supabase database health
 
-Apply the `20261215090000_add_database_health_check.sql` migration using the normal Supabase release process. Add the project HTTPS origin and its publishable key to GitHub Actions secrets `SUPABASE_HEALTH_URL` and `SUPABASE_HEALTH_PUBLISHABLE_KEY`. The RPC returns a boolean without reading member tables or writing to the database.
+The `20261215071225_add_database_health_check.sql` migration is applied on the IoT Lab project. For a new environment apply it through the normal Supabase release process. Add the project HTTPS origin and its publishable key to GitHub Actions secrets `SUPABASE_HEALTH_URL` and `SUPABASE_HEALTH_PUBLISHABLE_KEY`. The RPC returns a boolean without reading member tables or writing to the database.
 
 Run **Supabase database health** manually from the Actions tab once the workflow is on the default branch. A successful check logs HTTP 200 and exits successfully. Review failed runs for missing configuration, the deployed RPC and permissions, or transient project/network failures. If the project is paused, restore it in Supabase, then rerun the job.
 

@@ -3,6 +3,8 @@
 import React, { useState, useRef, useTransition } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
+import AssessmentSummary from '@/components/recruitment/AssessmentSummary'
+import { assessmentOptions } from '@/lib/self-assessment'
 import {
   HydratedAdminApplication,
   PaginatedAdminApplications,
@@ -110,6 +112,10 @@ export default function MembershipReview({
     if (nextSearch && nextSearch.trim()) params.set('search', nextSearch.trim())
     if (nextSort && nextSort !== 'newest') params.set('sort', nextSort)
     if (nextPage && nextPage > 1) params.set('page', String(nextPage))
+    for (const key of ['assessmentSkill', 'assessmentExperience', 'assessmentInterest'] as const) {
+      const filter = overrides[key] ?? currentFilters[key]
+      if (filter) params.set(key, filter)
+    }
 
     startTransition(() => {
       router.push(`${pathname}?${params.toString()}`)
@@ -259,6 +265,23 @@ export default function MembershipReview({
 
   return (
     <div className="space-y-6">
+      <div className="grid gap-3 sm:grid-cols-3">
+        {([
+          ['assessmentSkill', 'Technical skill', assessmentOptions.skills],
+          ['assessmentExperience', 'Technical experience', assessmentOptions.experience],
+          ['assessmentInterest', 'Area of interest', assessmentOptions.interests],
+        ] as const).map(([key, label, options]) => (
+          <label key={key} className="text-sm font-medium">
+            {label}
+            <select className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2"
+              value={currentFilters[key] ?? ''} disabled={isPending}
+              onChange={(event) => updateRoute({ [key]: event.target.value })}>
+              <option value="">All</option>
+              {options.map((option) => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+        ))}
+      </div>
       {/* Global Alerts */}
       {alertError && (
         <div
@@ -780,12 +803,13 @@ export default function MembershipReview({
                   <span>IoT Background & Statement</span>
                 </h3>
 
-                <div>
+                <AssessmentSummary assessment={selectedApp.selfAssessment} />
+                {selectedApp.reasonForJoining && <div>
                   <span className="text-slate-500 block font-medium">Reason for Joining:</span>
                   <p className="text-slate-800 mt-1 bg-white p-3 rounded-xl border border-slate-200/70">
                     {selectedApp.reasonForJoining}
                   </p>
-                </div>
+                </div>}
 
                 <div className="grid sm:grid-cols-2 gap-3 pt-1">
                   <div>

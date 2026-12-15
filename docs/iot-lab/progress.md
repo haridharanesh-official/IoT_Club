@@ -11,10 +11,13 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Updated IoT Lab branding across the website, dashboards, authentication and registration screens, and tracked email templates.
 - Added the read-only database health RPC, probe script, and scheduled/manual GitHub Actions workflow. [Configuration and recovery](database-health.md)
 - Resolved JSX lint warnings in lab telemetry, learning, and faculty screens.
+- Replaced the registration wizard with four basic fields and a choice-based self assessment. Added assessment editing, faculty review, administrator filters, and Sheets row mapping.
+- Applied the read-only health RPC to the linked Supabase project and verified that it returns true.
+- Applied the structured self-assessment migration after verifying registration, consent, authorized updates, and outbox enqueueing in a rolled-back transaction.
 
 ## Pending tasks
 
-- Implement Google-only sign-in, five-field registration, and persistent profile settings.
+- Validate Google sign-in and existing account linking in the browser. Expand profile settings beyond the existing profile editor and self-assessment editor.
 - Verify and extend Supabase workflows, Sheets integration, health monitoring, and deployment.
 - Replace prototype portal workflows where production operation requires persistent records.
 
@@ -29,7 +32,9 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Blockers and dependencies
 
-- Live health monitoring requires the RPC migration on the target project and the GitHub Actions secrets before dispatch verification.
+- GitHub Actions health dispatch requires `SUPABASE_HEALTH_URL` and `SUPABASE_HEALTH_PUBLISHABLE_KEY`.
+- Four existing applicants lack linked Google identities. Preserve legacy account recovery until they can link verified Google accounts.
+- Existing registration worksheets need the five headers in AC1:AG1 in this order: Technical Knowledge Level, Technical Experience, Technical Skills, Project Experience, Learning Objectives. The existing Areas of Interest column is reused. Preserve any occupied columns while upgrading the sheet.
 
 - Confirm the faculty sponsor, approval authority, and any submission deadline.
 - Obtain the active member and mentor capacity, available space, usable equipment, and funding ranges.
@@ -37,4 +42,4 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Next task
 
-Implement Google sign-in and five-field registration while preserving existing membership records and role-based routing.
+Verify live registration and profile synchronization, then expand profile settings and replace operational demo workflows.

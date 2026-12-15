@@ -20,6 +20,9 @@ interface AdminMembershipPageProps {
     sort?: 'newest' | 'oldest' | 'registration_id' | 'name'
     page?: string
     pageSize?: string
+    assessmentSkill?: string
+    assessmentExperience?: string
+    assessmentInterest?: string
   }>
 }
 
@@ -54,6 +57,9 @@ export default async function AdminMembershipPage({ searchParams }: AdminMembers
     sort: resolvedParams.sort || 'newest',
     page: Number(resolvedParams.page) || 1,
     pageSize: Number(resolvedParams.pageSize) || 20,
+    assessmentSkill: resolvedParams.assessmentSkill,
+    assessmentExperience: resolvedParams.assessmentExperience,
+    assessmentInterest: resolvedParams.assessmentInterest,
   }
 
   const [counts, paginatedData] = await Promise.all([

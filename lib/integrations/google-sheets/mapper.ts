@@ -33,6 +33,10 @@ export const REGISTRATIONS_SHEET_HEADERS = [
   'Last Synced At',
 ] as const
 
+export const ASSESSMENT_SHEET_HEADERS = [
+  'Technical Knowledge Level', 'Technical Experience', 'Technical Skills', 'Project Experience', 'Learning Objectives',
+] as const
+
 export function validateSheetHeaders(actualHeaders: string[]): { valid: boolean; error?: string } {
   if (!actualHeaders || actualHeaders.length === 0) {
     return { valid: false, error: 'Worksheet is empty or has no header row.' }
@@ -136,7 +140,7 @@ export function mapApplicationToSheetRow(
     studentProfile.college_email || profile.email || '',
     studentProfile.personal_email || profile.email || '',
     studentProfile.gender || '',
-    sortedInterests,
+    application.self_assessment?.interests.join(', ') ?? sortedInterests,
     application.skill_level || '',
     application.previous_iot_experience ? 'Yes' : 'No',
     sortedProgramming,
@@ -151,5 +155,12 @@ export function mapApplicationToSheetRow(
     reviewedBy,
     application.review_notes || '',
     lastSyncedAt,
+    ...(application.self_assessment ? [
+      application.self_assessment.knowledge,
+      application.self_assessment.experience,
+      application.self_assessment.skills.join(', '),
+      application.self_assessment.projects,
+      application.self_assessment.objectives.join(', '),
+    ] : []),
   ]
 }

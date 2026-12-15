@@ -1,5 +1,5 @@
 import type { GoogleSheetsAdapter, GoogleSheetsConfig, SheetSyncResult } from './types'
-import { REGISTRATIONS_SHEET_HEADERS, validateSheetHeaders } from './mapper'
+import { ASSESSMENT_SHEET_HEADERS, REGISTRATIONS_SHEET_HEADERS, validateSheetHeaders } from './mapper'
 
 export async function upsertRegistrationRow(
   adapter: GoogleSheetsAdapter,
@@ -18,7 +18,7 @@ export async function upsertRegistrationRow(
 
   try {
     // 1. Ensure sheet exists with proper headers
-    await adapter.ensureSheetExists(spreadsheetId, sheetName, [...REGISTRATIONS_SHEET_HEADERS])
+    await adapter.ensureSheetExists(spreadsheetId, sheetName, [...REGISTRATIONS_SHEET_HEADERS, ...ASSESSMENT_SHEET_HEADERS])
 
     // 2. Validate current headers
     const currentHeaders = await adapter.getHeaders(spreadsheetId, sheetName)
@@ -29,6 +29,12 @@ export async function upsertRegistrationRow(
         registrationId,
         error: `Sheet header validation failed: ${headerValidation.error}`,
       }
+    }
+
+    if (rowValues.length > REGISTRATIONS_SHEET_HEADERS.length && !ASSESSMENT_SHEET_HEADERS.every(
+      (header, index) => header === currentHeaders[REGISTRATIONS_SHEET_HEADERS.length + index]?.trim(),
+    )) {
+      return { success: false, registrationId, error: 'Add the five Self Assessment headers in AC1:AG1 before retrying synchronization.' }
     }
 
     // 3. Check for existing row index by Registration ID (Column A)

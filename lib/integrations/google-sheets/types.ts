@@ -1,3 +1,5 @@
+import type { Assessment } from '../../self-assessment'
+
 export type SheetSyncStatus = 'PENDING' | 'SYNCING' | 'SYNCED' | 'FAILED'
 
 export interface SheetSyncLog {
@@ -64,6 +66,7 @@ export interface FullApplicationData {
     reviewed_at: string | null
     reviewed_by: string | null
     review_notes: string | null
+    self_assessment?: Assessment | null
   }
   profile: {
     id: string
