@@ -6,6 +6,8 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Completed tasks
 
+- Fixed the production registration error `23514`. The prior experience constraint now accepts a validated structured Self Assessment while still requiring a description on legacy records. A rolled-back production database test verified pending registration, incomplete-profile recovery, consent storage, duplicate prevention, and Sheets outbox enqueueing.
+
 - 15 December 2026 · Reviewed the repository and documented the ten transformation gaps, evidence needs, strategic priorities, risks, and phase exit criteria. [Phase 1 gap analysis](../iot-lab-gap-analysis.md)
 - 15 December 2026 · Established this tracker for task status, decisions, and dependencies.
 - Updated IoT Lab branding across the website, dashboards, authentication and registration screens, and tracked email templates.

@@ -38,7 +38,10 @@ export default function RegistrationForm({ initialName }: { initialName: string 
       if (failure) {
         setError(failure.code === '23505' ? 'That register number is already in use. Check the number or contact the IoT Lab.'
           : failure.code === '28000' ? 'Sign in with Google before submitting your registration.'
-          : 'Registration could not be saved. Try again or contact the IoT Lab.')
+          : failure.code === '42501' ? 'This account cannot submit a student registration. Check your membership status or contact the IoT Lab.'
+          : failure.code === '22023' || failure.code === '23514'
+            ? 'The registration details did not pass validation. Check your details and each Self Assessment answer before retrying.'
+            : 'Registration could not be saved. Try again or contact the IoT Lab.')
         return
       }
       void fetch('/api/internal/google-sheets/sync/self', { method: 'POST', keepalive: true }).catch(() => {})
