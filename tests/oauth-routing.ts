@@ -220,7 +220,7 @@ async function runOAuthRoutingTests() {
   assert.ok(matchedRow, `Found row for ${googleRegId} in Google Sheets`)
   assert.equal(matchedRow[1], 'GOOGLE-OAUTH-001', 'Register number matches')
   assert.equal(matchedRow[2], 'Google OAuth Student', 'Full name matches')
-  assert.equal(matchedRow[22], 'PENDING', 'Status in Sheet is PENDING')
+  assert.equal(matchedRow[12], 'PENDING', 'Status in Sheet is PENDING')
   console.log('✓ TEST 6 PASSED: Google user row appended to live Sheet (Row Status = PENDING).')
 
   // ----------------------------------------------------
@@ -267,7 +267,7 @@ async function runOAuthRoutingTests() {
   const rowsAfterApproval = await adapter.getAllRows(spreadsheetId, sheetName)
   const approvedRowInSheet = rowsAfterApproval.find((r) => r[0] === googleRegId)
   assert.ok(approvedRowInSheet, 'Found approved row')
-  assert.equal(approvedRowInSheet[22], 'APPROVED', 'Sheet updated to APPROVED in place')
+  assert.equal(approvedRowInSheet[12], 'APPROVED', 'Sheet updated to APPROVED in place')
   console.log('✓ TEST 7.1 PASSED: Live Sheet row updated in place (Status = APPROVED, Zero duplicates).')
 
   // ----------------------------------------------------

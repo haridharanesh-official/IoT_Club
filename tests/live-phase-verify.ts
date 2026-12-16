@@ -9,6 +9,7 @@ import {
 } from '../lib/integrations/google-sheets/client'
 import {
   REGISTRATIONS_SHEET_HEADERS,
+  mapApplicationToSheetRow,
   REGISTRATIONS_SHEET_NAME,
   validateSheetHeaders,
 } from '../lib/integrations/google-sheets/mapper'
@@ -93,7 +94,7 @@ async function runLiveVerification() {
   assert.equal(headerValidation.valid, true, `Headers valid: ${headerValidation.error}`)
   report.headerValidation = 'PASS'
   console.log('3. Spreadsheet access: PASS')
-  console.log('4. Header validation: PASS (Exact 28 columns verified)')
+  console.log('4. Header validation: PASS (Exact 15 columns verified)')
 
   // Clear any existing pending outbox logs so this run isolates the synthetic user
   await supabase.from('sheet_sync_logs').update({ sync_status: 'SYNCED' })
@@ -197,47 +198,18 @@ async function runLiveVerification() {
   assert.equal(matchedRows.length, 1, `Exactly 1 row expected in Google Sheet for ${registrationId}, found ${matchedRows.length}`)
   console.log(`Found exactly 1 row for ${registrationId} in Google Sheet!`)
 
-  // 5. Step 8: Verify all 28 columns A:AB
-  console.log('\n--- STEP 8: VERIFY A:AB COLUMNS ---')
+  // 5. Step 8: Verify all 15 columns A:O
+  console.log('\n--- STEP 8: VERIFY A:O COLUMNS ---')
   const actualRow = matchedRows[0]
   const fullData = await fetchFullApplicationData(supabase, application.id)
 
-  const expectedValues: Record<string, { col: string; name: string; expected: string; actual: string; match: boolean }> = {
-    A: { col: 'A', name: 'Registration ID', expected: registrationId, actual: actualRow[0], match: actualRow[0] === registrationId },
-    B: { col: 'B', name: 'Register Number', expected: 'SHEETS-LIVE-001', actual: actualRow[1], match: actualRow[1] === 'SHEETS-LIVE-001' },
-    C: { col: 'C', name: 'Full Name', expected: 'Live Sheets Test Student', actual: actualRow[2], match: actualRow[2] === 'Live Sheets Test Student' },
-    D: { col: 'D', name: 'Department', expected: 'Cyber Security', actual: actualRow[3], match: actualRow[3] === 'Cyber Security' },
-    E: { col: 'E', name: 'Degree / Programme', expected: 'B.Tech', actual: actualRow[4], match: actualRow[4] === 'B.Tech' },
-    F: { col: 'F', name: 'Year', expected: '2', actual: actualRow[5], match: actualRow[5] === '2' },
-    G: { col: 'G', name: 'Semester', expected: '3', actual: actualRow[6], match: actualRow[6] === '3' },
-    H: { col: 'H', name: 'Section', expected: 'A', actual: actualRow[7], match: actualRow[7] === 'A' },
-    I: { col: 'I', name: 'Batch', expected: '2025-2029', actual: actualRow[8], match: actualRow[8] === '2025-2029' },
-    J: { col: 'J', name: 'Mobile Number', expected: '9876543210', actual: actualRow[9], match: actualRow[9] === '9876543210' },
-    K: { col: 'K', name: 'College Email', expected: studentEmail, actual: actualRow[10], match: actualRow[10] === studentEmail },
-    L: { col: 'L', name: 'Personal Email', expected: 'sheets.live.001@example.com', actual: actualRow[11], match: actualRow[11] === 'sheets.live.001@example.com' },
-    M: { col: 'M', name: 'Gender', expected: 'Male', actual: actualRow[12], match: actualRow[12] === 'Male' },
-    N: { col: 'N', name: 'Areas of Interest', expected: 'Cybersecurity, Internet of Things', actual: actualRow[13], match: actualRow[13] === 'Cybersecurity, Internet of Things' },
-    O: { col: 'O', name: 'Skill Level', expected: 'INTERMEDIATE', actual: actualRow[14], match: actualRow[14] === 'INTERMEDIATE' },
-    P: { col: 'P', name: 'Previous IoT Experience', expected: 'Yes', actual: actualRow[15], match: actualRow[15] === 'Yes' },
-    Q: { col: 'Q', name: 'Programming Skills', expected: 'Python', actual: actualRow[16], match: actualRow[16] === 'Python' },
-    R: { col: 'R', name: 'Hardware Skills', expected: 'ESP32', actual: actualRow[17], match: actualRow[17] === 'ESP32' },
-    S: { col: 'S', name: 'Technology Skills', expected: 'MQTT', actual: actualRow[18], match: actualRow[18] === 'MQTT' },
-    T: { col: 'T', name: 'GitHub URL', expected: 'https://github.com/live-test-student', actual: actualRow[19], match: actualRow[19] === 'https://github.com/live-test-student' },
-    U: { col: 'U', name: 'LinkedIn URL', expected: 'https://linkedin.com/in/live-test-student', actual: actualRow[20], match: actualRow[20] === 'https://linkedin.com/in/live-test-student' },
-    V: { col: 'V', name: 'Portfolio URL', expected: 'https://live-test.example.com', actual: actualRow[21], match: actualRow[21] === 'https://live-test.example.com' },
-    W: { col: 'W', name: 'Membership Status', expected: 'PENDING', actual: actualRow[22], match: actualRow[22] === 'PENDING' },
-    X: { col: 'X', name: 'Submitted At', expected: new Date(application.submitted_at).toISOString(), actual: actualRow[23], match: Boolean(actualRow[23]) },
-    Y: { col: 'Y', name: 'Reviewed At', expected: '', actual: actualRow[24] || '', match: (actualRow[24] || '') === '' },
-    Z: { col: 'Z', name: 'Reviewed By', expected: '', actual: actualRow[25] || '', match: (actualRow[25] || '') === '' },
-    AA: { col: 'AA', name: 'Review Notes', expected: '', actual: actualRow[26] || '', match: (actualRow[26] || '') === '' },
-    AB: { col: 'AB', name: 'Last Synced At', expected: 'ISO date', actual: actualRow[27], match: Boolean(actualRow[27]) },
-  }
-
+  const expected = mapApplicationToSheetRow(fullData, actualRow[14])
+  assert.equal(actualRow.length, REGISTRATIONS_SHEET_HEADERS.length)
+  assert.ok(actualRow[14], 'Last Synced At is populated')
   const columnVerification: Record<string, string> = {}
-  for (const [key, val] of Object.entries(expectedValues)) {
-    assert.equal(val.match, true, `Column ${val.col} (${val.name}) mismatch: expected "${val.expected}", got "${val.actual}"`)
-    columnVerification[val.col] = `${val.name}: PASS (${val.actual})`
-    console.log(`Col ${val.col.padEnd(2)} [${val.name.padEnd(24)}]: PASS => "${val.actual}"`)
+  for (const [index, header] of REGISTRATIONS_SHEET_HEADERS.entries()) {
+    assert.equal(String(actualRow[index] ?? ''), expected[index], header)
+    columnVerification[String.fromCharCode(65 + index)] = header + ': PASS'
   }
   report.columnsVerification = columnVerification
 
@@ -289,10 +261,7 @@ async function runLiveVerification() {
   assert.equal(rowsAfterApproval.length, allRows.length, 'Total rows unchanged, NO second row created')
 
   const approvedRow = matchedAfterApproval[0]
-  assert.equal(approvedRow[22], 'APPROVED', 'Column W (Membership Status) updated in place to APPROVED')
-  assert.ok(approvedRow[24], 'Column Y (Reviewed At) populated')
-  assert.equal(approvedRow[25], 'Lead Admin Officer', 'Column Z (Reviewed By) populated with admin name')
-  assert.equal(approvedRow[26], 'Approved during live Google Sheets verification test', 'Column AA (Review Notes) populated')
+  assert.equal(approvedRow[12], 'APPROVED', 'Column M (Membership Status) updated in place to APPROVED')
   report.adminApprovalResult = 'PASS'
   report.sameRowUpdateResult = 'PASS'
   report.duplicateCount = 0

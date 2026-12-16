@@ -351,12 +351,9 @@ async function runPhase084Tests() {
   const row8 = allRows[row8Index - 1]
 
   assert.equal(row8[0], 'IOT-2026-00008')
-  assert.equal(row8[22], 'APPROVED', 'Col W is APPROVED')
-  assert.ok(row8[23], 'Col X is Submitted At')
-  assert.ok(row8[24], 'Col Y is Reviewed At')
-  assert.ok(row8[25], 'Col Z is Reviewed By')
-  assert.ok(row8[26], 'Col AA is Review Notes')
-  assert.ok(row8[27], 'Col AB is Last Synced At')
+  assert.equal(row8[12], 'APPROVED', 'Col M is APPROVED')
+  assert.ok(row8[13], 'Col N is Submitted At')
+  assert.ok(row8[14], 'Col O is Last Synced At')
   console.log('✓ TEST 3 PASSED: IOT-2026-00008 remains APPROVED in PostgreSQL and Sheet Row 5.\n')
 
   // Cleanup test users

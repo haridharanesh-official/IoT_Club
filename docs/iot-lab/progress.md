@@ -36,6 +36,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Replaced sample challenge, opportunity, and achievement cards with administrator-published listings and empty states. Removed unverified inventory and project counts from the public homepage.
 - Added persistent lab visit requests, faculty approval, and student and staff cancellation. These records support supervised access coordination.
 - Restored production portfolio-view browser access restrictions and stopped the public route from returning private registration identifiers or internal projects.
+- 16 December 2026 · Updated synchronization for the 15-column Registrations layout. Live inspection confirmed all 13 IDs are unique and match Supabase, and the legacy backup remains hidden. The sync worker no longer creates worksheets.
 
 ## Pending tasks
 

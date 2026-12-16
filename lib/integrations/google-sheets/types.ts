@@ -23,7 +23,6 @@ export interface GoogleSheetsConfig {
 
 export interface GoogleSheetsAdapter {
   getHeaders(spreadsheetId: string, sheetName: string): Promise<string[]>
-  ensureSheetExists(spreadsheetId: string, sheetName: string, headers: string[]): Promise<void>
   findRowIndexByRegistrationId(spreadsheetId: string, sheetName: string, registrationId: string): Promise<number | null>
   appendRow(spreadsheetId: string, sheetName: string, values: (string | number)[]): Promise<{ rowNumber: number }>
   updateRow(spreadsheetId: string, sheetName: string, rowIndex: number, values: (string | number)[]): Promise<void>

@@ -387,11 +387,10 @@ async function runBrowserReleaseReadinessTest() {
     assert.equal(row[1], SYNTHETIC_STUDENT.rollNumber, 'Col B matches roll number')
     assert.equal(row[2], SYNTHETIC_STUDENT.name, 'Col C matches full name')
     assert.equal(row[3], SYNTHETIC_STUDENT.department, 'Col D matches department')
-    assert.equal(row[9], SYNTHETIC_STUDENT.mobile, 'Col J matches mobile')
-    assert.equal(row[10], SYNTHETIC_STUDENT.collegeEmail, 'Col K matches college email')
-    assert.equal(row[22], 'PENDING', 'Col W matches PENDING status')
-    assert.ok(row[23], 'Submitted At must be populated')
-    assert.ok(row[27], 'Last Synced At must be populated')
+    assert.equal(row[5], SYNTHETIC_STUDENT.collegeEmail, 'Col F matches account email')
+    assert.equal(row[12], 'PENDING', 'Col M matches PENDING status')
+    assert.ok(row[13], 'Submitted At must be populated')
+    assert.ok(row[14], 'Last Synced At must be populated')
 
     console.log(`✓ Section 9: Google Sheet row verified (Row ID: ${generatedRegistrationId}, Zero duplicates).`)
 
@@ -555,12 +554,11 @@ async function runBrowserReleaseReadinessTest() {
     const { data: approvedProfile } = await supabaseAdmin.from('profiles').select('membership_status').eq('id', createdUser.id).single()
     assert.equal(approvedProfile?.membership_status, 'APPROVED', 'profiles.membership_status must be APPROVED')
 
-    // Verify Google Sheet updated in-place (Col W = APPROVED, 0 duplicates)
+    // Verify Google Sheet updated in-place (Col M = APPROVED, 0 duplicates)
     const postApprovalRows = await adapter.getAllRows(spreadsheetId, sheetName)
     const appRows = postApprovalRows.filter((r) => r[0] === generatedRegistrationId)
     assert.equal(appRows.length, 1, 'Google Sheet must maintain exactly 1 row after approval')
-    assert.equal(appRows[0][22], 'APPROVED', 'Google Sheet Col W updated to APPROVED')
-    assert.equal(appRows[0][26], 'Approved via release readiness browser verification.')
+    assert.equal(appRows[0][12], 'APPROVED', 'Google Sheet Col M updated to APPROVED')
     console.log('✓ Section 16: Admin approval committed in PostgreSQL and synchronized to Google Sheets in place.')
 
     // -----------------------------------------------------------

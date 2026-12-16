@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import createJiti from 'jiti'
 import { mapApplicationToSheetRow, REGISTRATIONS_SHEET_HEADERS } from '../lib/integrations/google-sheets/mapper.ts'
 import { isAssessment } from '../lib/self-assessment.ts'
+
+const jiti = createJiti(import.meta.url)
+const { FakeGoogleSheetsAdapter, HttpGoogleSheetsAdapter } = jiti('../lib/integrations/google-sheets/client.ts')
+const { upsertRegistrationRow } = jiti('../lib/integrations/google-sheets/registrations.ts')
 
 function applicationFor(email) {
   return {
@@ -23,30 +28,85 @@ function applicationFor(email) {
 }
 
 for (const email of ['student@siet.ac.in', 'student@gmail.com', 'student@outlook.com']) {
-  test(`28-column sheet preserves one supplied email: ${email}`, () => {
+  test(`15-column sheet preserves one supplied email: ${email}`, () => {
     const row = mapApplicationToSheetRow(applicationFor(email), '2026-09-29T00:00:00Z')
-    assert.equal(REGISTRATIONS_SHEET_HEADERS.length, 28)
-    assert.equal(row.length, 28)
-    assert.equal(row[10], email)
-    assert.equal(row[11], email)
+    assert.equal(REGISTRATIONS_SHEET_HEADERS.length, 15)
+    assert.equal(row.length, 15)
+    assert.equal(row[5], email)
+    assert.equal(row.filter((value) => value === email).length, 1)
   })
 }
 
 test('legacy missing personal email uses the authenticated profile email', () => {
   const data = applicationFor('student@gmail.com')
   data.studentProfile.personal_email = ''
-  assert.equal(mapApplicationToSheetRow(data)[11], 'student@gmail.com')
+  assert.equal(mapApplicationToSheetRow(data)[5], 'student@gmail.com')
 })
 
-test('null register number maps to empty string and preserves 28 string columns', () => {
+test('null register number maps to empty string and preserves 15 string columns', () => {
   const data = applicationFor('student@gmail.com')
   data.studentProfile.register_number = null
   const row = mapApplicationToSheetRow(data)
-  assert.equal(row.length, 28)
+  assert.equal(row.length, 15)
   assert.equal(row[1], '')
   for (let i = 0; i < row.length; i++) {
     assert.equal(typeof row[i], 'string', `Column index ${i} must be a string`)
   }
+})
+
+test('legacy data uses the account email and combines skill categories into one cell', () => {
+  const data = applicationFor('account@example.com')
+  data.studentProfile.college_email = 'old@example.com'
+  data.application.skill_level = 'INTERMEDIATE'
+  data.application.previous_iot_experience = true
+  data.interests = [{ interest: 'IoT' }]
+  data.skills = [{ skill: 'Python' }, { skill: 'ESP32' }, { skill: 'Python' }]
+  assert.deepEqual(mapApplicationToSheetRow(data, 'SYNCED').slice(4), [
+    '2', 'account@example.com', 'Intermediate', 'Yes', 'IoT', 'ESP32, Python', '', '',
+    'PENDING', '2026-09-29T00:00:00.000Z', 'SYNCED',
+  ])
+})
+
+test('upsert updates one matching ID and fails closed on wrong headers, missing sheets, and duplicate IDs', async () => {
+  const config = { spreadsheetId: 'test', sheetName: 'Registrations' }
+  const row = mapApplicationToSheetRow(applicationFor('account@example.com'))
+  const headers = [...REGISTRATIONS_SHEET_HEADERS]
+  const adapter = new FakeGoogleSheetsAdapter({ Registrations: [headers], 'Legacy backup': [['archive']] })
+  assert.equal((await upsertRegistrationRow(adapter, config, row)).operation, 'APPEND')
+  row[12] = 'APPROVED'
+  assert.equal((await upsertRegistrationRow(adapter, config, row)).operation, 'UPDATE')
+  assert.deepEqual(await adapter.getAllRows('test', 'Registrations'), [headers, row])
+  assert.deepEqual(await adapter.getAllRows('test', 'Legacy backup'), [['archive']])
+  assert.equal((await upsertRegistrationRow(adapter, { ...config, sheetName: 'Missing' }, row)).success, false)
+  assert.deepEqual(await adapter.getAllRows('test', 'Missing'), [])
+  const invalid = new FakeGoogleSheetsAdapter({ Registrations: [[...headers, 'Legacy Column'], row] })
+  assert.match((await upsertRegistrationRow(invalid, config, row)).error, /header validation/)
+  const duplicate = new FakeGoogleSheetsAdapter({ Registrations: [headers, row, row] })
+  assert.match((await upsertRegistrationRow(duplicate, config, row)).error, /Duplicate registration IDs/)
+  assert.deepEqual(await duplicate.getAllRows('test', 'Registrations'), [headers, row, row])
+})
+
+test('HTTP adapter reads and writes only the configured registration data ranges', async (t) => {
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async (input, options) => {
+    const url = new URL(input)
+    calls.push([options.method ?? 'GET', decodeURIComponent(url.pathname.split('/values/')[1]), url.search])
+    return Response.json({ values: [], updates: { updatedRange: 'Registrations!A2:O2' } })
+  })
+  const adapter = new HttpGoogleSheetsAdapter(async () => 'test-token')
+  const row = mapApplicationToSheetRow(applicationFor('account@example.com'))
+  await adapter.getHeaders('test', 'Registrations')
+  await adapter.findRowIndexByRegistrationId('test', 'Registrations', row[0])
+  await adapter.getAllRows('test', 'Registrations')
+  assert.equal((await adapter.appendRow('test', 'Registrations', row)).rowNumber, 2)
+  await adapter.updateRow('test', 'Registrations', 2, row)
+  assert.deepEqual(calls, [
+    ['GET', "'Registrations'!1:1", ''],
+    ['GET', "'Registrations'!A:A", ''],
+    ['GET', "'Registrations'!A:O", ''],
+    ['POST', "'Registrations'!A:O:append", '?valueInputOption=RAW'],
+    ['PUT', "'Registrations'!A2:O2", '?valueInputOption=RAW'],
+  ])
 })
 
 test('beginner assessment maps readable cells and preserves the registration ID and leading zeros', () => {
@@ -68,14 +128,14 @@ test('beginner assessment maps readable cells and preserves the registration ID 
   const row = mapApplicationToSheetRow(data)
   assert.equal(row[0], data.application.registration_id)
   assert.equal(row[1], '00017')
-  assert.equal(row[13], 'IoT, PCB Design')
-  assert.deepEqual(row.slice(28), [
-    'Complete beginner', 'No experience', 'None yet', 'No previous projects',
+  assert.equal(row[8], 'IoT, PCB Design')
+  assert.deepEqual(row.slice(6, 12), [
+    'Complete beginner', 'No experience', 'IoT, PCB Design', 'None yet', 'No previous projects',
     'Learn new technologies, Team collaboration',
   ])
   data.application.self_assessment = { ...assessment, skills: ['C', 'Python'] }
   const updated = mapApplicationToSheetRow(data)
   assert.equal(updated[0], row[0])
-  assert.equal(updated[30], 'C, Python')
+  assert.equal(updated[9], 'C, Python')
 })
 

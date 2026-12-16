@@ -40,7 +40,7 @@ export async function fetchFullApplicationData(
 
   const userId = app.user_id
 
-  const [profileRes, studentRes, interestsRes, skillsRes, reviewerRes] =
+  const [profileRes, studentRes, interestsRes, skillsRes] =
     await Promise.all([
       supabase
         .from('profiles')
@@ -60,13 +60,6 @@ export async function fetchFullApplicationData(
         .from('student_skills')
         .select('category, skill, level')
         .eq('user_id', userId),
-      app.reviewed_by
-        ? supabase
-            .from('profiles')
-            .select('full_name, email')
-            .eq('id', app.reviewed_by)
-            .single()
-        : Promise.resolve({ data: null, error: null }),
     ])
 
   if (profileRes.error || !profileRes.data) {
@@ -81,13 +74,16 @@ export async function fetchFullApplicationData(
     )
   }
 
+  if (!app.self_assessment && (interestsRes.error || skillsRes.error)) {
+    throw new Error('Legacy assessment data could not be loaded.')
+  }
+
   return {
     application: app,
     profile: profileRes.data,
     studentProfile: studentRes.data,
     interests: interestsRes.data || [],
     skills: skillsRes.data || [],
-    reviewerProfile: reviewerRes.data,
   }
 }
 

@@ -1,15 +1,19 @@
 import type { GoogleSheetsAdapter } from './types'
+import { REGISTRATIONS_SHEET_LAST_COLUMN } from './mapper'
 
 function quoteWorksheet(title: string) {
   return `'${title.replaceAll("'", "''")}'`
 }
 
-function columnName(count: number): string {
-  let name = ''
-  for (let column = count; column > 0; column = Math.floor((column - 1) / 26)) {
-    name = String.fromCharCode(65 + (column - 1) % 26) + name
+function findRegistrationRow(rows: string[][], registrationId: string): number | null {
+  const key = registrationId.trim().toUpperCase()
+  let result: number | null = null
+  for (let index = 1; index < rows.length; index++) {
+    if (rows[index]?.[0]?.trim().toUpperCase() !== key) continue
+    if (result !== null) throw new Error('Duplicate registration IDs exist in the worksheet. No row was changed.')
+    result = index + 1
   }
-  return name
+  return result
 }
 
 /**
@@ -43,12 +47,6 @@ export class FakeGoogleSheetsAdapter implements GoogleSheetsAdapter {
     }
   }
 
-  async ensureSheetExists(_spreadsheetId: string, sheetName: string, headers: string[]): Promise<void> {
-    if (!this.sheets.has(sheetName)) {
-      this.sheets.set(sheetName, [[...headers]])
-    }
-  }
-
   async getHeaders(_spreadsheetId: string, sheetName: string): Promise<string[]> {
     const rows = this.sheets.get(sheetName)
     if (!rows || rows.length === 0) return []
@@ -63,13 +61,7 @@ export class FakeGoogleSheetsAdapter implements GoogleSheetsAdapter {
     const rows = this.sheets.get(sheetName)
     if (!rows) return null
 
-    // Row 0 is header. Row 1 is data row 2 (1-based sheet row index)
-    for (let i = 1; i < rows.length; i++) {
-      if (rows[i][0] === registrationId) {
-        return i + 1 // 1-based index (e.g. Row 2)
-      }
-    }
-    return null
+    return findRegistrationRow(rows, registrationId)
   }
 
   async appendRow(
@@ -137,24 +129,6 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     return res.json()
   }
 
-  async ensureSheetExists(spreadsheetId: string, sheetName: string, headers: string[]): Promise<void> {
-    const meta = await this.fetchApi(`${spreadsheetId}`)
-    const existingSheet = (meta.sheets || []).find(
-      (s: { properties?: { title?: string } }) => s.properties?.title === sheetName
-    )
-    if (!existingSheet) {
-      // Add sheet
-      await this.fetchApi(`${spreadsheetId}:batchUpdate`, {
-        method: 'POST',
-        body: JSON.stringify({
-          requests: [{ addSheet: { properties: { title: sheetName, gridProperties: { columnCount: headers.length } } } }],
-        }),
-      })
-      // Write headers
-      await this.updateRow(spreadsheetId, sheetName, 1, headers)
-    }
-  }
-
   async getHeaders(spreadsheetId: string, sheetName: string): Promise<string[]> {
     const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!1:1`)
     const data = await this.fetchApi(`${spreadsheetId}/values/${range}`)
@@ -169,12 +143,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A:A`)
     const data = await this.fetchApi(`${spreadsheetId}/values/${range}`)
     const rows: string[][] = data.values || []
-    for (let i = 1; i < rows.length; i++) {
-      if (rows[i] && rows[i][0] === registrationId) {
-        return i + 1
-      }
-    }
-    return null
+    return findRegistrationRow(rows, registrationId)
   }
 
   async appendRow(
@@ -182,7 +151,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     sheetName: string,
     values: (string | number)[]
   ): Promise<{ rowNumber: number }> {
-    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A:${columnName(values.length)}`)
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A:${REGISTRATIONS_SHEET_LAST_COLUMN}`)
     const res = await this.fetchApi(
       `${spreadsheetId}/values/${range}:append?valueInputOption=RAW`,
       {
@@ -204,7 +173,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
     rowIndex: number,
     values: (string | number)[]
   ): Promise<void> {
-    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A${rowIndex}:${columnName(values.length)}${rowIndex}`)
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A${rowIndex}:${REGISTRATIONS_SHEET_LAST_COLUMN}${rowIndex}`)
     await this.fetchApi(`${spreadsheetId}/values/${range}?valueInputOption=RAW`, {
       method: 'PUT',
       body: JSON.stringify({
@@ -214,7 +183,7 @@ export class HttpGoogleSheetsAdapter implements GoogleSheetsAdapter {
   }
 
   async getAllRows(spreadsheetId: string, sheetName: string): Promise<string[][]> {
-    const range = encodeURIComponent(`${sheetName}!A:AB`)
+    const range = encodeURIComponent(`${quoteWorksheet(sheetName)}!A:${REGISTRATIONS_SHEET_LAST_COLUMN}`)
     const data = await this.fetchApi(`${spreadsheetId}/values/${range}`)
     return data.values || []
   }

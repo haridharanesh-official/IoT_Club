@@ -1,3 +1,4 @@
+import { REGISTRATIONS_SHEET_HEADERS } from '../lib/integrations/google-sheets/mapper'
 import assert from 'node:assert/strict'
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync, existsSync } from 'node:fs'
@@ -43,7 +44,7 @@ async function runPhase09Tests() {
   console.log('========================================================\n')
 
   const results: Record<string, boolean> = {}
-  const sheetsAdapter = new FakeGoogleSheetsAdapter()
+  const sheetsAdapter = new FakeGoogleSheetsAdapter({ [REGISTRATIONS_SHEET_NAME]: [[...REGISTRATIONS_SHEET_HEADERS]] })
   const sheetsConfig = { spreadsheetId: 'admin-membership-test-sheet', sheetName: REGISTRATIONS_SHEET_NAME }
 
   async function cleanUserByEmail(email: string) {

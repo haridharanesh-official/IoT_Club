@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict'
+import assert from 'node:assert/strict'
 import {
   createGoogleSheetsAdapterFromEnv,
   loadServiceAccountCredentialsFromEnv,
@@ -29,7 +29,7 @@ async function main() {
   const spreadsheetId = '1QCiG6yWk8IG--qO14BWx6rfw5IZfd01DKDvgjNUZ7VE'
   const adapter = new HttpGoogleSheetsAdapter(() => getGoogleAccessToken(creds))
 
-  console.log('\nReading headers from sheet:', `${REGISTRATIONS_SHEET_NAME}!A1:AB1`)
+  console.log('\nReading headers from sheet:', `${REGISTRATIONS_SHEET_NAME}!A1:O1`)
   const actualHeaders = await adapter.getHeaders(spreadsheetId, REGISTRATIONS_SHEET_NAME)
 
   console.log('Spreadsheet access: PASS')
@@ -46,7 +46,7 @@ async function main() {
   }
 
   console.log('\nHeader validation: PASS')
-  console.log('Exact 28-column header contract verified against live Google Sheet!')
+  console.log('Exact 15-column header contract verified against live Google Sheet!')
 }
 
 main().catch((err) => {
