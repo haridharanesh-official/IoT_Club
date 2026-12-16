@@ -3,10 +3,26 @@ import test from 'node:test'
 import createJiti from 'jiti'
 import { mapApplicationToSheetRow, REGISTRATIONS_SHEET_HEADERS } from '../lib/integrations/google-sheets/mapper.ts'
 import { isAssessment } from '../lib/self-assessment.ts'
+import { departmentSuggestions, normalizeDepartment } from '../lib/departments.ts'
 
 const jiti = createJiti(import.meta.url)
 const { FakeGoogleSheetsAdapter, HttpGoogleSheetsAdapter } = jiti('../lib/integrations/google-sheets/client.ts')
 const { upsertRegistrationRow } = jiti('../lib/integrations/google-sheets/registrations.ts')
+
+test('registration accepts all programmes, aliases and custom department names', () => {
+  assert.equal(departmentSuggestions.length, 14)
+  for (const [name, ...aliases] of departmentSuggestions) {
+    assert.equal(normalizeDepartment(name), name)
+    for (const alias of aliases) assert.equal(normalizeDepartment(alias.toLowerCase()), name)
+  }
+  const department = normalizeDepartment('  Applied   Computing  ')
+  assert.equal(department, 'Applied Computing')
+  const record = applicationFor('student@gmail.com')
+  record.studentProfile.department = department
+  assert.equal(mapApplicationToSheetRow(record)[3], department)
+  assert.equal(normalizeDepartment(' \t '), null)
+  assert.equal(normalizeDepartment('a'.repeat(121)), null)
+})
 
 function applicationFor(email) {
   return {

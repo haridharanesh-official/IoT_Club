@@ -3,7 +3,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import SelfAssessment from '@/components/recruitment/SelfAssessment'
-import { departments, emptyAssessment, isAssessment } from '@/lib/self-assessment'
+import DepartmentCombobox from '@/components/recruitment/DepartmentCombobox'
+import { normalizeDepartment } from '@/lib/departments'
+import { emptyAssessment, isAssessment } from '@/lib/self-assessment'
 import { createClient } from '@/utils/supabase/client'
 
 export default function RegistrationForm({ initialName }: { initialName: string }) {
@@ -21,10 +23,14 @@ export default function RegistrationForm({ initialName }: { initialName: string 
     const form = new FormData(event.currentTarget)
     const name = String(form.get('name') ?? '').trim()
     const registerNo = String(form.get('registerNo') ?? '').trim()
-    const department = departments.find((value) => value === form.get('department'))
+    const department = normalizeDepartment(String(form.get('department') ?? ''))
     const year = Number(form.get('year'))
+    if (!department) {
+      setError('Enter a valid department name of up to 120 characters.')
+      return
+    }
     if (!name || name.length > 160 || !/^[A-Za-z0-9][A-Za-z0-9 /-]{0,39}$/.test(registerNo) ||
-      !department || ![1, 2, 3, 4].includes(year) || !isAssessment(assessment)) {
+      ![1, 2, 3, 4].includes(year) || !isAssessment(assessment)) {
       setError('Check your registration details and select an answer in each self-assessment category.')
       return
     }
@@ -68,12 +74,7 @@ export default function RegistrationForm({ initialName }: { initialName: string 
             <label className="text-sm font-medium">Register No
               <input name="registerNo" autoCapitalize="characters" required maxLength={40} className={control} />
             </label>
-            <label className="text-sm font-medium">Department
-              <select name="department" required defaultValue="" className={control}>
-                <option value="" disabled>Select your department</option>
-                {departments.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
+            <DepartmentCombobox className={control} />
             <label className="text-sm font-medium">Year of Study
               <select name="year" required defaultValue="" className={control}>
                 <option value="" disabled>Select your year</option>

@@ -7,6 +7,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 ## Completed tasks
 
 - Fixed the production registration error `23514`. The prior experience constraint now accepts a validated structured Self Assessment while still requiring a description on legacy records. A rolled-back production database test verified pending registration, incomplete-profile recovery, consent storage, duplicate prevention, and Sheets outbox enqueueing.
+- Added editable department autocomplete in registration and approved-student profile settings. Production Supabase migration `20261216103609` accepts custom names, normalizes recognized abbreviations, and queues department edits for the existing Sheets row. Rolled-back production checks passed for a suggestion, abbreviation, newly listed programme, custom name, empty value, and overlong value. All 15 existing registration IDs were preserved. A signed-in browser submission with a custom department and its live spreadsheet write still need verification.
 
 - 15 December 2026 · Reviewed the repository and documented the ten transformation gaps, evidence needs, strategic priorities, risks, and phase exit criteria. [Phase 1 gap analysis](../iot-lab-gap-analysis.md)
 - 15 December 2026 · Established this tracker for task status, decisions, and dependencies.

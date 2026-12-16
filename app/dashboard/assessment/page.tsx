@@ -13,7 +13,7 @@ export default async function AssessmentPage() {
     supabase.from('membership_applications').select('self_assessment').eq('user_id', user.id).single(),
     supabase.from('profiles').select('full_name').eq('id', user.id).single(),
     supabase.from('student_profiles')
-      .select('mobile_number, profile_picture_url, degree_programme, semester, section, batch, show_dashboard_notifications')
+      .select('mobile_number, profile_picture_url, degree_programme, department, semester, section, batch, show_dashboard_notifications')
       .eq('user_id', user.id).single(),
   ])
   return <main className="mx-auto max-w-3xl space-y-4 px-4 py-10">
@@ -23,6 +23,7 @@ export default async function AssessmentPage() {
       : <PersonalSettingsForm initial={{
         name: profile.data.full_name ?? '', mobile: details.data.mobile_number,
         picture: details.data.profile_picture_url, degree: details.data.degree_programme,
+        department: details.data.department,
         semester: details.data.semester, section: details.data.section, batch: details.data.batch,
         showNotifications: details.data.show_dashboard_notifications,
       }} />}

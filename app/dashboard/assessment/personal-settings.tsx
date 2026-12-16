@@ -3,12 +3,15 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
+import DepartmentCombobox from '@/components/recruitment/DepartmentCombobox'
+import { normalizeDepartment } from '@/lib/departments'
 
 type PersonalSettings = {
   name: string
   mobile: string | null
   picture: string | null
   degree: string | null
+  department: string | null
   semester: number | null
   section: string | null
   batch: string | null
@@ -30,6 +33,13 @@ export default function PersonalSettingsForm({ initial }: { initial: PersonalSet
     const name = get('name')
     const picture = get('picture')
     const mobile = get('mobile')
+    const departmentInput = String(form.get('department') ?? '')
+    const departmentChanged = departmentInput !== (initial.department ?? '')
+    const department = departmentChanged ? normalizeDepartment(departmentInput) : null
+    if (departmentChanged && !department) {
+      setNotice('Enter a valid department name of up to 120 characters.')
+      return
+    }
     if (!name || (mobile && !/^[0-9+() -]{7,20}$/.test(mobile)) ||
       (picture && !/^https:\/\/[A-Za-z0-9.-]+(?:\/\S*)?$/.test(picture))) {
       setNotice('Check your name, phone number, and HTTPS picture link.')
@@ -44,6 +54,7 @@ export default function PersonalSettingsForm({ initial }: { initial: PersonalSet
         p_degree: get('degree'), p_semester: get('semester') ? Number(get('semester')) : null,
         p_section: get('section'), p_batch: get('batch'),
         p_show_notifications: form.has('showNotifications'),
+        p_department: department,
       })
       if (error) {
         setNotice('Settings could not be saved. Check your details and try again.')
@@ -68,6 +79,7 @@ export default function PersonalSettingsForm({ initial }: { initial: PersonalSet
         <label>Mobile number<input name="mobile" type="tel" autoComplete="tel" maxLength={20} defaultValue={initial.mobile ?? ''} className={control} /></label>
         <label className="sm:col-span-2">Profile picture URL<input name="picture" type="url" placeholder="https://" maxLength={1024} defaultValue={initial.picture ?? ''} className={control} /></label>
         <label>Degree or programme<input name="degree" maxLength={120} defaultValue={initial.degree ?? ''} className={control} /></label>
+        <DepartmentCombobox key={initial.department} initialValue={initial.department ?? ''} className={control} required={false} />
         <label>Semester<select name="semester" defaultValue={initial.semester ?? ''} className={control}>
           <option value="">Select semester</option>
           {Array.from({ length: 12 }, (_, index) => <option key={index + 1}>{index + 1}</option>)}

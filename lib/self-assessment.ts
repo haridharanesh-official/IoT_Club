@@ -7,8 +7,6 @@ export const assessmentOptions = {
   objectives: ["Learn new technologies","Build real-world projects","Participate in competitions","Research and development","Product development","Team collaboration","Leadership and mentorship"],
 } as const
 
-export const departments = ["Information Technology","Computer Science and Engineering","Electronics and Communication Engineering","Electrical and Electronics Engineering","Mechanical Engineering","Artificial Intelligence and Data Science","Cybersecurity"] as const
-
 export const assessmentLabels = {
   knowledge: 'Technical Knowledge Level',
   experience: 'Technical Experience',
