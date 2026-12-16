@@ -246,13 +246,16 @@ export default function MembershipReview({
     try {
       const res = await fetch('/api/internal/google-sheets/sync', { method: 'POST' })
       const data = await res.json()
-      if (res.ok) {
+      if (res.ok && data.ok && !data.error && !data.failed) {
         setAlertSuccess(
-          `Google Sheets sync completed. Processed ${data.processed ?? 0} record(s).`
+          `Google Sheets sync completed. Processed ${data.totalProcessed ?? 0} record(s).`
         )
         router.refresh()
       } else {
-        setAlertError(data.error || 'Failed to trigger Sheets sync.')
+        setAlertError(data.error || (data.failed
+          ? `Google Sheets could not sync ${data.failed} record(s). Check the outbox status before retrying.`
+          : 'Failed to trigger Sheets sync.'))
+        router.refresh()
       }
     } catch {
       setAlertError('Network error while requesting Sheets sync retry.')
