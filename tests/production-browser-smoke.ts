@@ -5,6 +5,7 @@ const base = process.env.IOT_LAB_TEST_URL ?? 'http://localhost:3000'
 const executablePath = process.env.CHROME_PATH ?? (process.platform === 'win32'
   ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
   : '/usr/bin/google-chrome')
+const publicRoutes = ['/', '/about', '/achievements', '/challenges', '/events', '/verify', '/auth/recover', '/lab/live']
 
 async function run() {
   const browser = await chromium.launch({ executablePath, headless: true })
@@ -22,13 +23,24 @@ async function run() {
       assert.ok(await page.getByRole('link', { name: 'Recover an existing membership' }).isVisible())
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)
       assert.equal(overflow, false, `Login overflows at ${width}px`)
-      console.log(`Login responsive at ${width}px`)
+      for (const route of publicRoutes) {
+        const response = await page.goto(new URL(route, base).href)
+        assert.equal(response?.status(), 200, `Expected ${route} to be available`)
+        assert.ok(await page.getByRole('heading', { level: 1 }).first().isVisible(), `Heading missing on ${route}`)
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false,
+          `${route} overflows at ${width}px`)
+      }
+      console.log(`Login and ${publicRoutes.length} public pages responsive at ${width}px`)
     }
 
-    for (const route of ['/register', '/dashboard', '/admin', '/teacher', '/projects', '/lab/inventory', '/announcements']) {
+    for (const route of ['/register', '/dashboard', '/dashboard/assessment', '/admin', '/admin/membership',
+      '/teacher', '/teacher/hardware', '/projects', '/projects/teams', '/lab/inventory', '/lab/access',
+      '/learn', '/learn/skills', '/opportunities', '/announcements', '/membership/status']) {
       await page.goto(new URL(route, base).href)
       assert.equal(new URL(page.url()).pathname, '/login', `Signed-out access should redirect from ${route}`)
     }
+    await page.goto(new URL('/auth/link-google', base).href)
+    assert.equal(new URL(page.url()).pathname, '/auth/recover')
     console.log('Signed-out member and staff routes redirect to login.')
     await page.goto(new URL('/lab/live', base).href)
     assert.ok(await page.getByRole('heading', { name: 'IoT Lab Telemetry Simulator' }).isVisible())

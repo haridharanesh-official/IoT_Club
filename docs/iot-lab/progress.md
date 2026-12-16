@@ -40,10 +40,13 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Skipped outbox entries for deleted applications while preserving their history, and corrected the administrator sync count and error messages.
 - Confirmed the configured [Google Sheets outbox run #3](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49717514206) succeeded with zero queued records and zero failures. Preserved the live `Not provided` placeholder when exporting missing legacy assessment answers.
 - Verified a real production write with [outbox run #4](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49718396289). One existing legacy registration synced successfully. The same worksheet row advanced its Last Synced At timestamp, retained its missing-value placeholders, and appeared exactly once. The 15 headers, other 12 rows, and hidden backup were unchanged. The production browser smoke suite passed.
+- Audited the login and eight public pages at 390, 768, and 1440 px, verified signed-out route protection and the Google account picker, and reproduced no browser errors in the smoke suite. Unit tests, lint, TypeScript, and the production build passed.
+- Verified administrator approval, denial of faculty approval, denial of cross-student and unassigned-faculty profile reads, the pending-student edit restriction, approved-student settings persistence, and the Sheets outbox entry in a rolled-back production database transaction.
+- Confirmed equipment, published learning resources, and projects use Supabase queries. Production had zero records in these three views at audit time. Verified row-level security is enabled on all public tables, anonymous clients cannot query the portfolio view, and authenticated members cannot claim Sheets worker jobs.
 
 ## Pending tasks
 
-- Validate Google sign-in, ownership-based account linking, and profile persistence in the browser.
+- Verify Google recovery email delivery and owner-controlled identity linking in the browser. Complete signed-in administrator, faculty, and approved-student browser checks.
 - Verify a new registration followed by a signed-in profile edit to Sheets. The existing-record production worker write is verified.
 - Confirm the supervised lab access policy and assigned staff before relying on visit approvals for physical access.
 - An administrator must add the institution's verified inventory and publish approved learning materials. The production tables currently have no registered equipment or published courses.
@@ -59,8 +62,8 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Blockers and dependencies
 
-- Four existing applicants lack linked Google identities. Enable manual identity linking in hosted Supabase Auth and verify the recovery email callback, then have each applicant recover their own membership and link Google. Preserve legacy account recovery until completion.
-- End-to-end registration and profile edit verification requires a signed-in test Google account and an approved test membership. The database tests rolled back their temporary records, so they could not dispatch a live Sheets write.
+- Four existing applicants lack linked Google identities. Each account owner must prove access to the original email and the Google account being linked. Hosted manual linking and recovery email delivery still need verification.
+- Production had zero administrator, faculty, and approved-student profiles at audit time. Signed-in testing and the new-registration-to-profile-edit Sheets test require designated Google test accounts and an authorized assignment of their roles. The rolled-back checks leave production approval and identity records intact.
 
 - Confirm the faculty sponsor, approval authority, and any submission deadline.
 - Obtain the active member and mentor capacity, available space, usable equipment, and funding ranges.
@@ -68,4 +71,4 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 ## Next task
 
-Provide a verified account recovery and linking path, verify live registration and profile synchronization, and replace operational demo workflows.
+Verify owner-controlled legacy recovery and exercise administrator, faculty, and new-student workflows once the authorized test accounts and role assignments are available.
