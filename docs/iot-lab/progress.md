@@ -39,11 +39,12 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - 16 December 2026 · Updated synchronization for the 15-column Registrations layout. Live inspection confirmed all 13 IDs are unique and match Supabase, and the legacy backup remains hidden. The sync worker no longer creates worksheets.
 - Skipped outbox entries for deleted applications while preserving their history, and corrected the administrator sync count and error messages.
 - Confirmed the configured [Google Sheets outbox run #3](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49717514206) succeeded with zero queued records and zero failures. Preserved the live `Not provided` placeholder when exporting missing legacy assessment answers.
+- Verified a real production write with [outbox run #4](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49718396289). One existing legacy registration synced successfully. The same worksheet row advanced its Last Synced At timestamp, retained its missing-value placeholders, and appeared exactly once. The 15 headers, other 12 rows, and hidden backup were unchanged. The production browser smoke suite passed.
 
 ## Pending tasks
 
 - Validate Google sign-in, ownership-based account linking, and profile persistence in the browser.
-- Verify live registration and profile writes to Sheets, and verify production releases.
+- Verify a new registration followed by a signed-in profile edit to Sheets. The existing-record production worker write is verified.
 - Confirm the supervised lab access policy and assigned staff before relying on visit approvals for physical access.
 - An administrator must add the institution's verified inventory and publish approved learning materials. The production tables currently have no registered equipment or published courses.
 
