@@ -38,6 +38,7 @@ Platform transformation · Continuous implementation. Institutional assessment r
 - Restored production portfolio-view browser access restrictions and stopped the public route from returning private registration identifiers or internal projects.
 - 16 December 2026 · Updated synchronization for the 15-column Registrations layout. Live inspection confirmed all 13 IDs are unique and match Supabase, and the legacy backup remains hidden. The sync worker no longer creates worksheets.
 - Skipped outbox entries for deleted applications while preserving their history, and corrected the administrator sync count and error messages.
+- Confirmed the configured [Google Sheets outbox run #3](https://github.com/haridharanesh-official/IoT_Club/actions/runs/49717514206) succeeded with zero queued records and zero failures. Preserved the live `Not provided` placeholder when exporting missing legacy assessment answers.
 
 ## Pending tasks
 
@@ -59,7 +60,6 @@ Platform transformation · Continuous implementation. Institutional assessment r
 
 - Four existing applicants lack linked Google identities. Enable manual identity linking in hosted Supabase Auth and verify the recovery email callback, then have each applicant recover their own membership and link Google. Preserve legacy account recovery until completion.
 - End-to-end registration and profile edit verification requires a signed-in test Google account and an approved test membership. The database tests rolled back their temporary records, so they could not dispatch a live Sheets write.
-- To enable scheduled Sheets retries, configure the GitHub Actions repository secret `INTERNAL_SHEETS_SYNC_SECRET` to match the dedicated production Vercel worker secret, then manually run **Google Sheets outbox**.
 
 - Confirm the faculty sponsor, approval authority, and any submission deadline.
 - Obtain the active member and mentor capacity, available space, usable equipment, and funding ranges.

@@ -20,6 +20,6 @@ The existing `Registrations` worksheet mirrors Supabase. Headers must match exac
 | N | Submitted At | Membership submission timestamp in UTC |
 | O | Last Synced At | Timestamp of this export in UTC |
 
-Multiple selections are joined with a comma and space. Project experience and objectives remain blank for legacy applications that did not collect them. Contact details beyond the account email, review notes, and reviewer identity stay in Supabase.
+Multiple selections are joined with a comma and space. Legacy assessment fields without recorded answers use `Not provided`, including project experience and learning objectives. An explicit negative legacy experience response keeps its own label. Contact details beyond the account email, review notes, and reviewer identity stay in Supabase.
 
 The outbox claims each application exclusively. On every retry, the worker looks up the registration ID in column A, updates its existing row, or appends one row if the ID is absent. If the worksheet is missing, headers differ, or an ID is duplicated, the operation fails without modifying the worksheet.

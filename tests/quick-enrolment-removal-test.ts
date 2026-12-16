@@ -340,7 +340,7 @@ async function runQuickEnrolmentRemovalTest() {
     assert.equal(row[4], SYNTHETIC_STUDENT.year, 'Col E matches Year of Study')
     assert.equal(row[5], SYNTHETIC_STUDENT.collegeEmail, 'Col F matches account email')
     assert.equal(row[6], 'Intermediate', 'Col G matches legacy technical knowledge')
-    assert.equal(row[7], 'Yes', 'Col H matches legacy technical experience')
+    assert.equal(row[7], 'Previous IoT experience (legacy)', 'Col H matches legacy technical experience')
     assert.equal(row[12], 'PENDING', 'Col M matches PENDING status')
     assert.ok(row[13], 'Col N Submitted At populated')
     assert.ok(row[14], 'Col O Last Synced At populated')

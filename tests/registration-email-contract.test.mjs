@@ -62,9 +62,19 @@ test('legacy data uses the account email and combines skill categories into one 
   data.interests = [{ interest: 'IoT' }]
   data.skills = [{ skill: 'Python' }, { skill: 'ESP32' }, { skill: 'Python' }]
   assert.deepEqual(mapApplicationToSheetRow(data, 'SYNCED').slice(4), [
-    '2', 'account@example.com', 'Intermediate', 'Yes', 'IoT', 'ESP32, Python', '', '',
+    '2', 'account@example.com', 'Intermediate', 'Previous IoT experience (legacy)', 'IoT', 'ESP32, Python', 'Not provided', 'Not provided',
     'PENDING', '2026-09-29T00:00:00.000Z', 'SYNCED',
   ])
+})
+
+test('missing legacy answers use the live placeholder without implying no experience', () => {
+  const data = applicationFor('account@example.com')
+  data.application.skill_level = null
+  data.application.previous_iot_experience = null
+  assert.deepEqual(mapApplicationToSheetRow(data).slice(6, 12), Array(6).fill('Not provided'))
+  data.application.skill_level = 'BEGINNER'
+  data.application.previous_iot_experience = false
+  assert.deepEqual(mapApplicationToSheetRow(data).slice(6, 8), ['Beginner (legacy)', 'No previous IoT experience (legacy)'])
 })
 
 test('upsert updates one matching ID and fails closed on wrong headers, missing sheets, and duplicate IDs', async () => {

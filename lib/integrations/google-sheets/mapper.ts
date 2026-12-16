@@ -24,10 +24,12 @@ function formatLegacyChoices(values: string[]): string {
 }
 
 const legacyKnowledge: Record<string, string> = {
-  BEGINNER: 'Complete beginner',
+  BEGINNER: 'Beginner (legacy)',
   INTERMEDIATE: 'Intermediate',
   ADVANCED: 'Advanced',
 }
+
+const notProvided = 'Not provided'
 
 export function mapApplicationToSheetRow(data: FullApplicationData, syncTimestamp = new Date().toISOString()): string[] {
   const { application, profile, studentProfile, interests, skills } = data
@@ -40,12 +42,14 @@ export function mapApplicationToSheetRow(data: FullApplicationData, syncTimestam
     studentProfile.department || '',
     studentProfile.year_of_study == null ? '' : String(studentProfile.year_of_study),
     profile.email?.trim() || studentProfile.college_email?.trim() || studentProfile.personal_email?.trim() || '',
-    assessment?.knowledge ?? (legacyKnowledge[application.skill_level] || application.skill_level || ''),
-    assessment?.experience ?? (application.previous_iot_experience ? 'Yes' : 'No experience'),
-    assessment?.interests.join(', ') ?? formatLegacyChoices(interests.map(({ interest }) => interest)),
-    assessment?.skills.join(', ') ?? formatLegacyChoices(skills.map(({ skill }) => skill)),
-    assessment?.projects ?? '',
-    assessment?.objectives.join(', ') ?? '',
+    assessment?.knowledge ?? (legacyKnowledge[application.skill_level] || application.skill_level?.trim() || notProvided),
+    assessment?.experience ?? (application.previous_iot_experience === true
+      ? 'Previous IoT experience (legacy)'
+      : application.previous_iot_experience === false ? 'No previous IoT experience (legacy)' : notProvided),
+    assessment?.interests.join(', ') ?? (formatLegacyChoices(interests.map(({ interest }) => interest)) || notProvided),
+    assessment?.skills.join(', ') ?? (formatLegacyChoices(skills.map(({ skill }) => skill)) || notProvided),
+    assessment?.projects ?? notProvided,
+    assessment?.objectives.join(', ') ?? notProvided,
     application.status || '',
     application.submitted_at ? new Date(application.submitted_at).toISOString() : '',
     syncTimestamp,
